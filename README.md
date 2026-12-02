@@ -5,7 +5,16 @@ Claude Design puis implémenté ici.
 
 ## Contenu
 
-- `index.html` — le site complet, autonome (CSS + JS inline, aucune dépendance backend)
+- `index.html` : **page d'accueil, l'offre particuliers** depuis le 02/12/2026 (créée le
+  24/11/2026 sous le nom `particuliers.html`). Vidéo et portraits dans `assets/particuliers/`.
+  Les prix sont dans les cartes ET dans la liste du formulaire.
+- `entreprises.html` : l'offre entreprise, qui était la page d'accueil jusqu'au 01/12/2026.
+  Les deux pages partagent le même socle CSS/JS, copié de l'une à l'autre : une
+  modification du socle est à reporter des deux côtés.
+- La balise `google-site-verification` (Search Console) doit rester sur `index.html` :
+  Google la cherche sur la page d'accueil.
+- Nutrition : on écrit « accompagnement nutritionnel », jamais « plan nutritionnel »
+  ni « nutritionniste » (titres et actes réglementés), décision du 02/12/2026.
 - `assets/` — logo, visuel hero, photo de la section "L'approche"
 
 ## Lancer le site

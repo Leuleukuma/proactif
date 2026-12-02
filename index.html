@@ -4,17 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="a2hM3xSmkwA9PFb4IS84Dh7Z_Mzz0i9jHQiiD2huwcw" />
-<title>ProActif — Le sport en entreprise qui fait du bien à vos équipes</title>
+<title>Particuliers : programme sportif sur mesure à Digne-les-Bains | ProActif</title>
 <link rel="icon" type="image/png" href="/favicon.png" />
-<link rel="shortcut icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
-<meta name="description" content="ProActif intervient sur site pour animer des séances d'activité physique avec vos équipes. Moins de stress, moins d'absentéisme, plus de cohésion. Digne-les-Bains & Alpes-de-Haute-Provence." />
-
-<!-- ============================================================
-     POLICES — Spectral (serif display) + Libre Franklin (sans)
-     ============================================================ -->
+<link rel="canonical" href="https://proactifcoaching.fr/" />
+<meta name="description" content="Programme d'entraînement sur mesure, suivi à distance et accompagnement nutritionnel avec un coach sportif de Digne-les-Bains. Quatre formules, à partir de 100 €." />
 <link rel="stylesheet" href="/fonts/fonts.css" />
 
+<!-- Page ajoutee le 24/11/2026. Le socle (couleurs, boutons, en-tete, panneau
+     de contact, pied de page) est une copie de celui d'entreprises.html : une
+     modification de l'un est a reporter dans l'autre. -->
 <style>
 /* ============================================================
    1. TOKENS — Couleurs, typo, espacements de la marque ProActif
@@ -221,451 +220,8 @@ header.site.scrolled{
 .scrim{position:fixed;inset:0;background:rgba(31,36,33,.4);z-index:98;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .scrim.open{opacity:1;visibility:visible}
 
-/* ============================================================
-   6. HERO
-   ============================================================ */
-/* Le hero occupe tout l'ecran a l'arrivee. L'en-tete est fixe et
-   transparent, il se superpose donc au hero : 100vh compte sa hauteur.
-   `svh` en second pour les mobiles, ou 100vh deborde sous la barre
-   d'adresse. Le contenu est centre verticalement, le padding haut
-   garde la place de l'en-tete. */
-.hero{padding:150px 0 90px;position:relative;overflow:hidden;
-  min-height:100vh;min-height:100svh;display:flex;align-items:center}
-.hero > .wrap{width:100%}
-/* Fond video du hero. Le voile creme garde le texte anthracite lisible :
-   la charte n'a que deux couples surs pour du texte, anthracite sur creme
-   et creme sur anthracite. On ne descend donc pas sous 0.84 d'opacite. */
-.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-media video,.hero-media .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero-media .fallback{display:none}
-.hero-media::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(244,242,234,.66) 0%,rgba(244,242,234,.60) 50%,rgba(244,242,234,.80) 100%)}
-.hero > .wrap{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){
-  .hero-media video{display:none}
-  .hero-media .fallback{display:block}
-}
-.hero-grid{display:block}
-.hero-text{max-width:860px;margin:0 auto;text-align:center}
-.hero .h-display{font-size:clamp(2.1rem,4.4vw,3.2rem)}
-/* Surtitre sans fond : mesure sur les 451 images de la video, aucun vert
-   ne tient sans encadrement (vert fonce 2,58:1, vert clair 1,81:1, et
-   meme en remontant le voile a 0,80 le vert fonce plafonne a 4,03:1).
-   L'anthracite donne 5,76:1. Seul le trait decoratif reste vert. */
-.hero-text .eyebrow{justify-content:center;font-size:1rem;color:var(--ink)}
-.hero-text .eyebrow::before{background:var(--accent)}
-/* 1.2rem = 19.2px : au-dela du seuil de 18.66px gras, le minimum de
-   contraste tombe donc a 3:1. Le vert fonce mesure 3.2:1 sur le voile a
-   0.70, le vert clair n'aurait ete qu'a 2.2:1. */
-.hero .lead{margin-left:auto;margin-right:auto}
-.hero-ctas{justify-content:center}
-.hero-trust{justify-content:center}
-.hero h1{margin:18px 0 22px}
-/* Rotateur de resultats, d'apres context/import/motion design.mp4 : le
-   mot sort vers le haut en fondu, masque au bord de sa ligne, puis le
-   suivant monte du bas. Tous les mots sont empiles dans la meme cellule
-   de grille, qui prend la largeur du plus long : "une entreprise" ne
-   bouge jamais. Cycle de 2 s par mot (5 mots = 10 s), dont 0,36 s
-   d'entree et 0,36 s de sortie. N'anime que transform et opacity.
-   Ajouter un mot : changer --n, la duree et les pourcentages ensemble. */
-.rotator{display:inline-grid;vertical-align:bottom;text-align:left;
-  white-space:nowrap;
-  /* masque vertical seulement : l'italique deborde a droite, le "p"
-     descend sous la ligne a 1.06 d'interligne */
-  clip-path:inset(-.08em -.5em -.24em -.1em)}
-.rotator > span{grid-area:1/1;opacity:0;
-  animation:rotation-mot 10s linear infinite both}
-.rotator > span:nth-child(1){animation-delay:-.6s}
-.rotator > span:nth-child(2){animation-delay:1.4s}
-.rotator > span:nth-child(3){animation-delay:3.4s}
-.rotator > span:nth-child(4){animation-delay:5.4s}
-.rotator > span:nth-child(5){animation-delay:7.4s}
-.rotator .point{color:var(--ink);font-style:normal}
-@keyframes rotation-mot{
-  0%{opacity:0;transform:translate3d(0,.7em,0);animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-  3.6%{opacity:1;transform:none}
-  16.4%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.6,0,.85,.4)}
-  20%,100%{opacity:0;transform:translate3d(0,-.7em,0)}
-}
-@media (prefers-reduced-motion:reduce){
-  .rotator > span{animation:none}
-  .rotator > span:first-child{opacity:1}
-}
-/* Sur mobile le rotateur passe seul sur sa ligne : on le centre, sinon
-   les mots courts paraissent decales a gauche. */
-@media (max-width:560px){
-  .rotator{display:grid;justify-items:center}
-}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.hero .lead{margin-bottom:34px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
-/* Sur le fond video, le bouton fantome disparaissait : son fond est
-   transparent et sa bordure --line (#dcdacf) se confond avec l'image.
-   On lui rend un fond creme et une bordure assez marquee pour qu'il
-   se lise encore comme un bouton. */
-.hero .btn-ghost{background:rgba(244,242,234,.86);border-color:rgba(31,36,33,.28)}
-.hero .btn-ghost:hover{background:rgba(244,242,234,.96)}
-.hero-trust{display:flex;flex-wrap:wrap;gap:26px;align-items:center;color:var(--ink);font-size:.9rem;font-weight:500;margin-bottom:28px}
-.hero-trust .item{display:flex;align-items:center;gap:.5rem;font-weight:500}
-.hero-trust svg{width:18px;height:18px;color:var(--green);flex:none}
-
-.hero-visual{position:relative}
-.hero-visual .frame{
-  border-radius:var(--radius);overflow:hidden;background:#fff;
-  box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.04);
-}
-.hero-visual .frame img{width:100%;height:100%;object-fit:cover}
-/* badge flottant sur le visuel */
-.float-badge{
-  position:absolute;left:-26px;bottom:34px;background:#fff;border-radius:16px;
-  padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;
-  border:1px solid rgba(0,0,0,.04);
-}
-.float-badge .num{font-family:var(--serif);font-size:1.9rem;color:var(--green);font-weight:600;line-height:1}
-.float-badge .lbl{font-size:.78rem;color:var(--ink-soft);font-weight:500;max-width:13ch;line-height:1.3}
-.hero-blob{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(74,122,92,.13),transparent 70%);top:-120px;right:-160px;z-index:-1}
-
-/* ============================================================
-   7. PROBLÈME (chiffres)
-   ============================================================ */
-
-/* ============================================================
-   8. SOLUTION
-   ============================================================ */
-/* Section « approche », refondue le 28/08/2026 : l'illustration n'est plus
-   une image encadree, elle EST le fond de la section, en full-bleed jusqu'aux
-   bords (pattern releve chez Josh Comeau et CSS-Tricks : le contenu reste a
-   largeur lisible pendant que le visuel deborde).
-
-   Trois contraintes ont dicte la composition :
-   1. Les 20 % gauche et 20 % droite de la banniere sont VIDES, le centre est
-      occupe a plus de 90 %. Verticalement l'occupation est uniforme : il n'y
-      a donc aucune bande libre ou poser du texte PAR-DESSUS les personnages.
-      Le texte se place au-dessus d'eux, pas sur eux.
-   2. Le beige de la banniere (#e5d6cb) est trop fonce pour le surtitre en
-      accent brique (4,16:1, sous le seuil). Le degrade creme -> beige eclaire
-      la zone du texte et le remonte a 5,27:1, tout en faisant le raccord.
-   3. La banniere est en 4:1 : sa hauteur vaut le quart de la largeur, d'ou le
-      padding-bas en vw. */
-/* --- LE CONSTAT : retiree puis remise le 01/09/2026, a la demande de Quentin --- */
-/* Bandeau de references clients, sous le hero (ajoute le 01/10/2026).
-   Logos officiels en SVG, recuperes sur le site de chaque entreprise,
-   dans assets/clients/. Couleurs d'origine, non retouchees : une charte
-   tierce ne se recolore pas. Hauteurs reglees a l'oeil pour un poids
-   visuel egal, le carre H2P et les logotypes longs n'ayant pas la meme
-   emprise. */
-.clients{padding:34px 0 38px;background:var(--cream);border-bottom:1px solid var(--line)}
-.clients-titre{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink);text-align:center;margin-bottom:22px}
-/* Defilement continu : la piste porte 4 fois la meme liste et glisse de
-   la moitie de sa longueur, la deuxieme moitie prend donc exactement la
-   place de la premiere, sans saut. Le fondu des bords est un masque,
-   il marche quel que soit le fond. Pause au survol. */
-.clients-defile{max-width:760px;margin:0 auto;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-.clients-piste{display:flex;width:max-content;animation:clients-defile 32s linear infinite}
-.clients-defile:hover .clients-piste{animation-play-state:paused}
-@keyframes clients-defile{to{transform:translate3d(-50%,0,0)}}
-.clients-logos{--ecart:64px;display:flex;align-items:center;gap:var(--ecart);
-  padding-right:var(--ecart);list-style:none;flex:none}
-.clients-logos img{display:block;width:auto;max-width:none}
-.clients-logos .l-afe{height:52px}
-.clients-logos .l-h2p{height:60px}
-.clients-logos .l-cm{height:26px}
-@media (max-width:560px){
-  .clients-logos{--ecart:40px}
-  .clients-logos .l-afe{height:44px}
-  .clients-logos .l-h2p{height:52px}
-  .clients-logos .l-cm{height:22px}
-}
-/* Sans mouvement : une seule liste, centree, sans fondu */
-@media (prefers-reduced-motion:reduce){
-  .clients-defile{-webkit-mask-image:none;mask-image:none}
-  .clients-piste{animation:none;width:auto;justify-content:center}
-  .clients-logos{flex-wrap:wrap;justify-content:center;row-gap:22px;padding-right:0}
-  .clients-logos[aria-hidden]{display:none}
-}
-.problem{padding:96px 0;background:var(--ink);color:#eef0ec}
-.problem h2{color:#fff}
-.problem .lead{color:#c7ccc6}
-.problem-head{max-width:760px;margin-bottom:54px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.stat{
-  border-top:2px solid rgba(255,255,255,.16);padding-top:26px;
-}
-.stat .big{font-variant-numeric:tabular-nums;font-family:var(--serif);font-size:clamp(2.8rem,5.4vw,3.9rem);font-weight:800;color:var(--accent-light);line-height:1;letter-spacing:-.03em}
-.stat .big .unit{font-size:.5em;color:#c7ccc6}
-.stat .desc{margin-top:14px;color:#c7ccc6;font-size:.98rem;max-width:30ch}
-.problem .source{margin-top:38px;font-size:.8rem;color:#8d948c;font-style:italic}
-
-.solution{
-  padding:104px 0 clamp(40px,5vw,70px);
-  overflow:hidden;
-  position:relative;
-  /* L'illustration n'est plus un fond mais un ELEMENT DU FLUX
-     (`.sol-banniere`), depuis le 01/09/2026 : Quentin veut les quatre
-     benefices SOUS elle. En fond cale en bas, aucune position fixe ne
-     tenait, la hauteur des cartes changeant a chaque palier responsive.
-     Dans le flux, l'empilement se fait tout seul.
-     Ne reste ici que le degrade, qui prolonge l'image vers le haut ET
-     vers le bas : mesure faite sur le PNG, ses 20 dernieres lignes sont
-     identiques, la couleur ne varie qu'horizontalement. */
-  /* Degrade cale sur 118vw, EXACTEMENT la largeur de `.sol-banniere` : ses
-     neuf points reprennent au pixel pres les couleurs du bas du PNG (ecart
-     mesure : 0 sur les trois canaux). Etale sur 100vw, comme il l'etait, les
-     echelles ne coincidaient pas et l'image se detachait du fond par deux
-     lignes horizontales de 6 de luminance. Les 9vw restants de chaque cote
-     prennent la couleur de fond, identique aux deux extremites du degrade. */
-  /* Degrade vertical vert, decide dans Claude Design le 01/09/2026. Il
-     remplace le degrade horizontal decrit juste au-dessus, qui prolongeait
-     l'illustration. Voir la note rendue a Quentin sur le raccord. */
-  background:linear-gradient(180deg,#4A7A5C,#E7EDE7,#4A7A5C);
-  background-ancien:
-    linear-gradient(90deg,#e4d5ca 0%,#e9ddd4 12.5%,#efe6df 25%,#f5eeea 37.5%,
-                    #f7f1ee 50%,#f4eee9 62.5%,#efe5df 75%,#e9ddd5 87.5%,#e4d5ca 100%)
-      center/118vw 100% no-repeat,
-    #e4d5ca;
-}
-/* Le voile clair qui couvrait cette section a ete retire le 01/09/2026 :
-   il servait a garder le titre lisible par-dessus l'illustration de fond.
-   Celle-ci etant passee dans le flux, il n'eclaircissait plus que le fond,
-   pas la banniere, et creait deux demarcations horizontales mesurees a 4 et
-   6 de luminance en haut et en bas de l'image. */
-/* Grain leger : sans lui, l'aplat beige parait plastique a cote de
-   l'illustration qui, elle, a du trait. */
-.solution::after{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.solution > .wrap{position:relative;z-index:1;min-height:62vh}
-/* Pleine largeur, debordant le `.wrap` : 118vw reprend le cadrage
-   `118%` d'origine. `aspect-ratio` fige la hauteur d'apres les
-   dimensions reelles du PNG (2400x413), donc aucun saut de mise en
-   page au chargement. Le debordement est contenu par l'`overflow`
-   de la section. */
-.sol-banniere{width:118vw;margin:38px 0 0 calc(50% - 59vw);
-  aspect-ratio:2400/413;
-  background:url(assets/approche-banniere.png) center bottom/100% auto no-repeat}
-@media (max-width:760px){
-  /* En dessous de cette largeur la banniere devient trop petite pour qu'on
-     y distingue les personnages : on la zoome, le recadrage se faisant sur
-     le centre, qui est justement la partie pleine. */
-  .sol-banniere{width:250vw;margin-left:calc(50% - 125vw)}
-}
-/* Une seule colonne depuis le 28/08/2026 : la photo a laisse place a la
-   banniere illustree, posee en bande sous le texte. Son format 4:1 ne
-   pouvait pas tenir dans l'ancien cadre sans amputer les personnages des
-   deux extremites. */
-.solution-grid{display:block;max-width:1040px}
-
-.solution h2{margin:16px 0 22px}
-.sol-list{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:30px}
-/* Les trois blocs reviennent dans le fil du document, alignes sous le
-   titre. La dispersion absolue a ete abandonnee : elle obligeait a recaler
-   les positions a chaque changement de cadrage de l'illustration. Ici la
-   grille suit le flux, donc rien ne peut recouvrir les personnages, qui
-   restent sous elle. */
-.sol-list.sol-list-row{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-  margin-top:46px;align-items:start;
-}
-.sol-list.sol-list-row li{
-  background:rgba(255,255,255,.86);
-  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-  border:1px solid rgba(31,36,33,.06);border-radius:var(--radius-sm);
-  padding:18px 19px 20px;box-shadow:var(--shadow-soft);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
-}
-.sol-list.sol-list-row li:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-@media (max-width:760px){
-  .sol-list.sol-list-row{grid-template-columns:1fr;gap:14px}
-  .sol-list.sol-list-row li{position:static;width:auto}
-}
-.sol-list li{display:block}
-.sol-list .tick{flex:none;width:30px;height:30px;border-radius:9px;background:var(--green-soft);display:grid;place-items:center;margin-top:2px}
-.sol-list .tick svg{width:16px;height:16px;color:var(--green-deep)}
-.sol-list strong{display:block;font-weight:600;color:var(--ink);font-size:1.02rem}
-.sol-list span{color:var(--ink-soft);font-size:.95rem}
-
-.sol-visual{position:relative;border-radius:var(--radius);overflow:hidden}
-/* placeholder image clairement identifié */
-.ph{
-  position:relative;border-radius:var(--radius);overflow:hidden;
-  background:
-    repeating-linear-gradient(135deg,var(--cream-deep) 0 14px,var(--cream) 14px 28px);
-  border:1px dashed var(--line);
-  display:grid;place-items:center;color:var(--muted);
-}
-.ph .ph-tag{
-  font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
-  font-size:.78rem;letter-spacing:.02em;background:rgba(255,255,255,.82);
-  padding:8px 14px;border-radius:8px;border:1px solid var(--line);color:var(--ink-soft);
-  text-align:center;max-width:80%;
-}
-
-/* ============================================================
-   9. BÉNÉFICES (cartes)
-   ============================================================ */
 .section-head{max-width:680px;margin:0 auto 56px;text-align:center}
 .section-head .lead{margin:18px auto 0}
-/* Deux colonnes de deux : les cartes portent desormais un graphique, elles
-   ont besoin de largeur. En quatre colonnes l'histogramme etait illisible. */
-/* Les quatre benefices ont rejoint la section approche le 01/09/2026 : la
-   section « Pourquoi la pratique sportive en entreprise ? » a ete
-   supprimee, ses cartes vivent maintenant sous les trois blocs de
-   l'approche, sans leurs citations de source. */
-.bene-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
-  max-width:1040px;margin:34px auto 0}
-/* La carte large occupe les deux colonnes et reunit les deux benefices qui
-   n'ont pas de graphique : cote a cote, ils remplissent la largeur au lieu
-   de laisser deux grands vides sous les cartes chiffrees. */
-@media (max-width:980px){
-  .bene-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:560px){
-  .bene-grid{grid-template-columns:1fr}
-}
-/* Quinconce : une carte sur deux descend. Quatre cartes alignees au cordeau
-   sont le motif de mise en page le plus generique qui soit, et ce decalage
-   le casse sans toucher a la structure. Il s'annule des que la grille passe
-   a une colonne, sinon il ne serait plus qu'un trou. */
-
-/* Les cartes passent en blanc franc : sur --green-soft, un fond creme
-   se serait confondu avec la section. */
-/* Fond blanc franc : sur la section passee en --green-soft, un fond creme
-   se confondrait avec elle. */
-/* Animation reprise du composant `cards-grid` de 21st.dev (kavikatiyar),
-   releve dans son bundle le 01/09/2026 : au survol, SEULE l'ombre change,
-   de `shadow-sm` a `shadow-md`, en 300 ms. Pas d'inclinaison, pas de
-   deplacement. Les valeurs ci-dessous sont celles de Tailwind, reprises
-   telles quelles. */
-.bcard{background:var(--white);border-radius:var(--radius);padding:32px 26px 30px;
-  border:1px solid var(--line);position:relative;overflow:hidden;
-  box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);
-  transition:box-shadow .3s cubic-bezier(.4,0,.2,1);
-}
-.bcard:hover{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
-.bcard h3{font-size:1.18rem;margin-bottom:10px}
-.bcard p{font-size:.93rem;color:var(--ink-soft)}
-
-/* --- Animation des cartes, 28/08/2026 ---------------------------------
-   Trois couches, dans l'ordre ou l'oeil les lit.
-
-   1. La carte monte ET grandit legerement. Un simple fondu-translation
-      lisait "liste qui se remplit" ; l'echelle lui donne un poids.
-   2. La pastille d'angle s'ouvre ensuite, l'icone se souleve au survol.
-
-   Un trace progressif des icones (stroke-dasharray) a ete tente puis
-   ABANDONNE le 28/08/2026. Il se heurtait a stroke-linecap:round, qui fait
-   deborder chaque tiret de stroke-width/2 et rebouche les trous du motif
-   (mesure : 604 px de trait peints au lieu de 0). Le passage en linecap
-   butt reglait ce point mais l'effet restait impossible a verifier de
-   maniere fiable, chrome-headless-shell forcant prefers-reduced-motion.
-   Mieux vaut pas d'effet qu'un effet non verifie.
-
-   Le decalage entre cartes vient des classes .d1 .d2 .d3 deja en place. */
-.solution .bcard.in{animation:rv-carte .75s var(--ease) both}
-@keyframes rv-carte{from{opacity:0;transform:translateY(30px) scale(.965)}
-                    to{opacity:1;transform:none}}
-
-/* Trace des icones, repris et cette fois verifiable.
-   Deux choses ont ete payees pour arriver la.
-   1. linecap BUTT est indispensable : en round, chaque tiret deborde de
-      stroke-width/2 a ses deux bouts et rebouche les trous du motif.
-      Mesure : 604 px de trait peints la ou il en fallait 0.
-   2. pathLength="1" sur chaque trace. Avec un dasharray en unites absolues,
-      l'icone etait entierement tracee des 22 % de la duree — un flash, pas
-      un trace — parce que chaque chemin a sa propre longueur. Normalises a
-      1, tous se comportent pareil : motif `1 2` (le trou plus long que le
-      trait, sinon le motif se repete et la forme se peint par le mauvais
-      bout), decalage de 1 a 0. */
-
-/* --- PROCESS : la ligne pointillee se deroule, puis les numeros tombent ---
-   Le conteneur .steps porte `reveal` uniquement pour etre observe : on lui
-   retire le fondu, sans quoi il masquerait ses propres enfants qui ont deja
-   le leur. */
-.steps::before{transform:scaleX(0);transform-origin:left;opacity:0}
-.steps:has(.step.in)::before{animation:rv-ligne 1s var(--ease) .15s both}
-@keyframes rv-ligne{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.5}}
-.step .n{opacity:0}
-.step.in .n{animation:rv-jeton .55s var(--ease) .2s both}
-@keyframes rv-jeton{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}
-
-/* --- FORMATS : meme entree que les cartes de benefices --- */
-/* Les cartes des formats ne portent plus l'entree en cascade : elles sont
-   empilees dans le carrousel, et `rv-carte` finit sur `transform:none`, ce
-   qui ecrasait leur positionnement en profondeur. C'est l'entete de section
-   qui se revele desormais. */
-.formats .section-head.in{animation:rv-carte .75s var(--ease) both}
-
-/* --- FAQ : les cinq questions arrivaient ensemble, elles se decalent --- */
-.faq-item.in{animation:rv-glisser .6s var(--ease) both}
-@keyframes rv-glisser{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-
-/* --- CONTACT : la carte monte un peu plus franchement --- */
-
-
-/* Sans ce garde-fou, tout ce qui precede s'impose aux personnes qui ont
-   desactive les animations dans leur systeme. */
-@media (prefers-reduced-motion:reduce){
-  .reveal,.reveal.in,.benefits .bcard.in{animation:none!important;opacity:1!important;transform:none!important}
-  .bcard .ic svg path,.bcard .ic svg circle{stroke-dasharray:none;stroke-dashoffset:0;animation:none!important}
-  .steps::before,.step.in .n,.formats .fcard.in,.faq-item.in{
-    animation:none!important;opacity:1;transform:none}
-  .steps::before{opacity:.5}
-}
-/* Zone visuelle chiffree, reprise de la structure du composant `animated-card`
-   (21st.dev, @badtzx0) : une zone graphique au-dessus, le corps de texte en
-   dessous. Ses couleurs sont des props chez lui, on y met donc les notres.
-   Le chiffre se compte au defilement. */
-/* ============================================================
-   GRAPHIQUES DE CARTE
-   Structure reprise du composant `animated-card-chart` (21st.dev,
-   @badtzx0) : une zone visuelle au-dessus, le corps de texte dessous,
-   sur une grille discrete. Ses couleurs sont des props chez lui, on y
-   met donc les notres : aucun orange, aucun degrade.
-   Tout est en CSS, sans bibliotheque de graphiques, et l'animation ne
-   porte que sur `transform` et `opacity`.
-   ============================================================ */
-.viz{position:relative;height:104px;margin-bottom:18px;border-radius:10px;
-  background:var(--cream);overflow:hidden;padding:12px 14px}
-.viz-grid{position:absolute;inset:0;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px);
-  background-size:100% 26px;opacity:.5}
-
-/* --- deux barres comparees : sans / avec --- */
-.viz-bars{position:relative;height:100%;display:flex;align-items:flex-end;
-  justify-content:flex-end;gap:22px;padding-right:6px}
-.vb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  gap:6px;width:46px;height:100%}
-.vb-fill{width:100%;height:var(--hh);flex:none;border-radius:5px 5px 0 0;
-  background:var(--green-tint);transform:scaleY(0);transform-origin:bottom;
-  transition:transform .8s var(--ease)}
-.vb.is-on .vb-fill{background:var(--accent)}
-.bcard.in .vb-fill{transform:scaleY(1)}
-.bcard.in .vb:nth-child(2) .vb-fill{transition-delay:.18s}
-.vb-lab{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
-.viz-tag{position:absolute;left:14px;top:11px;font-family:var(--serif);
-  font-weight:600;font-size:1.45rem;color:var(--accent);line-height:1;
-  font-variant-numeric:tabular-nums}
-
-/* Chez lui, mainColor et secondaryColor sont deux oranges voisins
-   (#ff6900 et #f54900). On reprend ce rapport avec les deux variantes de
-   l'accent, plutot que deux teintes opposees qui cassaient l'effet. */
-
-/* Releve sur la video de reference : badges en haut a DROITE, panneau en
-   haut a GAUCHE, et une aire coloree sous la courbe des barres. */
-
-
-@media (prefers-reduced-motion:reduce){
-  .vb-fill{transform:none!important;transition:none}
-}
-
-
-.bcard>*{position:relative;z-index:1}
-
 /* ============================================================
    10. COMMENT ÇA MARCHE (étapes)
    ============================================================ */
@@ -687,74 +243,6 @@ header.site.scrolled{
 }
 
 /* ============================================================
-   11. FORMATS DE SÉANCES (cartes)
-   ============================================================ */
-/* Vert de section, choisi le 01/09/2026 entre le vert clair de la charte
-   (#e7ede7, trop discret) et le vert principal (#4a7a5c, ou le chapeau
-   tombait a 1,62:1). Hors charte, assume. C'est le SURTITRE en brique qui
-   plafonne la teinte : sur ce fond il ne tient qu'a 3,72:1, d'ou la brique
-   assombrie ci-dessous, propre a cette section. Titre 9,93:1, chapeau
-   5,08:1. */
-.formats{padding:104px 0;background:#F2F0E7}
-/* Brique assombrie de 14 % pour rester lisible sur ce vert : 4,66:1 contre
-   3,72:1 pour l'accent normal. Ne concerne que le surtitre de cette
-   section, l'accent de la charte n'est pas touche. */
-.formats .eyebrow{color:#903b28}
-.fmt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-
-/* ============================================================
-   DEFILEMENT A MEDIA FIXE  —  28/08/2026
-   Effet repris de 21st.dev (@felipemenezes098, MIT) et reecrit en CSS et
-   JavaScript natifs : l'original est en React + Motion.
-
-   Une colonne d'images reste FIXE pendant que le texte defile a cote ;
-   l'image change quand l'axe correspondant arrive au centre de l'ecran.
-   Choisi contre le carrousel : ici les quatre axes restent accessibles au
-   defilement, aucun n'est cache derriere une fleche.
-
-   `position:sticky` fait tout le travail, sans ecouteur de defilement :
-   c'est le navigateur qui gere, donc pas de saccade. Seul le changement
-   d'image passe par un IntersectionObserver.
-   ============================================================ */
-.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
-    gap:56px;align-items:start;margin-top:52px}
-.sc-media{position:sticky;top:120px;aspect-ratio:4/5;border-radius:var(--radius);
-  overflow:hidden;box-shadow:var(--shadow);background:var(--cream-deep)}
-.sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transform:scale(1.06);
-  transition:opacity .7s var(--ease),transform 1.1s var(--ease)}
-.sc-img.is-on{opacity:1;transform:scale(1)}
-.sc-steps{display:flex;flex-direction:column;gap:0}
-.sc-step{min-height:76vh;display:flex;align-items:center}
-.sc-step .fcard{opacity:.32;
-  transition:opacity .5s var(--ease),border-color .5s var(--ease)}
-.sc-step.is-on .fcard{opacity:1;border-color:var(--green-tint)}
-
-@media (max-width:900px){
-  /* Sur un ecran etroit, l'image fixe mangerait la moitie de la largeur :
-     chaque axe reprend alors son image au-dessus de son texte. */
-  .sc{grid-template-columns:1fr;gap:0}
-  .sc-media{display:none}
-  .sc-step{min-height:0;margin-bottom:26px}
-  .sc-step .fcard{opacity:1}
-}
-@media (prefers-reduced-motion:reduce){
-  .sc-img{transition:none}
-  .sc-step .fcard{opacity:1}
-}
-.fcard{
-  background:var(--white);border-radius:var(--radius);
-  box-shadow:var(--shadow-soft);border:1px solid rgba(0,0,0,.04);
-  display:flex;flex-direction:column;padding:30px 26px 28px;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
-}
-.fcard h3{font-size:1.22rem;margin-bottom:8px;line-height:1.2}
-.fcard .pitch{font-size:.9rem;color:var(--ink-soft);margin-bottom:18px;line-height:1.5}
-.fcard ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:auto}
-.fcard li{display:flex;gap:10px;align-items:center;font-size:.93rem;color:var(--ink-soft)}
-.fcard li svg{width:15px;height:15px;color:var(--green);flex:none}
-
-/* ============================================================
    12. À PROPOS
    ============================================================ */
 /* Degrade brique, decide dans Claude Design. Le texte y passe en
@@ -774,24 +262,28 @@ header.site.scrolled{
 .cred{display:flex;align-items:center;gap:10px;background:var(--cream);border-radius:100px;padding:9px 18px;font-size:.88rem;font-weight:500;color:var(--ink)}
 .cred svg{width:17px;height:17px;color:var(--green)}
 
-/* ============================================================
-   13. TÉMOIGNAGES
-   ============================================================ */
-.testimonials{padding:104px 0;background:var(--ink);color:#eef0ec}
-.testimonials h2{color:#fff}
-.testimonials .section-head .lead{color:#c7ccc6}
-.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.tcard{
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-  border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;
+.about .eyebrow,.about .cred,.about .cred svg{color:var(--ink)}
+/* L'equipe (02/12/2026), disposition en zigzag demandee par Quentin sur un
+   exemple : titre en haut, puis une ligne par personne, texte | photo pour
+   Quentin, photo | texte pour Floriane. Photos 4:5 de la MEME taille. Celle de
+   Quentin est un recadrage propre a cette page (assets/quentin.jpg, partagee
+   avec l'accueil, n'est pas touchee) ; celle de Floriane un arret sur image du
+   rush de l'atelier (4K, 1,167 s). Sur une colonne, la photo passe au-dessus. */
+.equipe{max-width:980px}
+.equipe-head{margin-bottom:40px}
+.equipe-row{display:grid;grid-template-columns:320px minmax(0,1fr);gap:90px;align-items:center}
+.equipe-row + .equipe-row{margin-top:72px}
+.equipe-row--inverse{grid-template-columns:minmax(0,1fr) 320px}
+.equipe-row--inverse .about-photo{order:2}
+.equipe .about-photo{width:100%;max-width:320px}
+.equipe h2{font-size:1.5rem;margin:0 0 14px}
+.equipe-row p:last-child{margin-bottom:0}
+@media (max-width:1000px){
+  .equipe-head{margin-bottom:40px}
+  .equipe-row,.equipe-row--inverse{grid-template-columns:minmax(0,1fr);gap:28px}
+  .equipe-row--inverse .about-photo{order:0}
+  .equipe-row + .equipe-row{margin-top:56px}
 }
-.tcard .quote-ic{font-family:var(--serif);font-size:3.4rem;line-height:.6;color:var(--green);height:32px}
-.tcard blockquote{font-size:1.02rem;color:#e3e6e1;margin:14px 0 26px;flex:1;line-height:1.6}
-.tcard .who{display:flex;align-items:center;gap:14px;margin-top:auto}
-.tcard .ava{width:46px;height:46px;border-radius:50%;flex:none;background:repeating-linear-gradient(135deg,#3a463d 0 8px,#2f3a32 8px 16px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:.6rem;color:#8d948c;text-align:center}
-.tcard .who .nm{font-weight:600;color:#fff;font-size:.95rem;font-family:var(--sans)}
-.tcard .who .rl{font-size:.82rem;color:#9fa69e}
-
 /* ============================================================
    14. FAQ
    ============================================================ */
@@ -915,77 +407,6 @@ header.site.scrolled{
 }
 
 /* ============================================================
-   15 bis. CAS CLIENTS : carrousel des prestations
-   ============================================================ */
-/* Ajoute le 02/10/2026. Fond anthracite comme le Constat, pour que la
-   video et les photos ressortent. Le defilement est NATIF (scroll-snap) :
-   glisser au doigt, molette horizontale, clavier, sans librairie. Les
-   fleches et les points ne font que piloter ce defilement. Les cartes font
-   82 % de la largeur pour que la suivante depasse : on voit qu'il y en a
-   d'autres. N'anime que transform et opacity.
-   Ajouter une prestation = ajouter un <li class="cas"> ; les points se
-   generent tout seuls. */
-.cas-clients{padding:104px 0;background:var(--ink);color:#eef0ec;overflow:hidden}
-.cas-clients h2{color:#fff}
-.cas-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
-.cas-head .lead{color:#c7ccc6;margin-top:16px}
-.cas-nav{display:flex;gap:12px;flex:none}
-.cas-fleche{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(244,242,234,.35);
-  background:transparent;color:#f4f2ea;display:grid;place-items:center;cursor:pointer;
-  transition:background-color .2s ease,transform .2s var(--ease),opacity .2s ease}
-.cas-fleche:hover{background:rgba(244,242,234,.1)}
-.cas-fleche:active{transform:scale(.94)}
-.cas-fleche:disabled{opacity:.3;cursor:default}
-.cas-fleche:focus-visible{outline:3px solid var(--accent-light);outline-offset:3px}
-.cas-fleche svg{width:22px;height:22px}
-.cas-piste{display:flex;gap:24px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;
-  padding:0 0 6px;margin:0}
-.cas-piste::-webkit-scrollbar{display:none}
-.cas-piste:focus-visible{outline:3px solid var(--accent-light);outline-offset:6px;border-radius:var(--radius)}
-.cas{flex:0 0 82%;scroll-snap-align:start;display:grid;grid-template-columns:1.35fr 1fr;
-  background:#2a302c;border-radius:var(--radius);overflow:hidden;
-  box-shadow:0 30px 60px -36px rgba(0,0,0,.8)}
-/* min-width:0 : sans lui, le lecteur video impose sa largeur minimale a la
-   colonne et ecrase le texte. */
-.cas > *{min-width:0}
-.cas{min-height:460px}
-.cas-media{position:relative;background:#141815;overflow:hidden}
-.cas-media video,.cas-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* La video garde son cadre entier (son titre est incruste, un recadrage le
-   couperait) : bandes sombres au besoin, fondues dans le fond de la carte. */
-.cas-media video{object-fit:contain;z-index:1}
-.cas-media.flou::before{content:"";position:absolute;inset:-30px;z-index:0;
-  background:var(--fond) center/cover no-repeat;filter:blur(26px) brightness(.55);transform:scale(1.08)}
-.cas-texte{padding:34px 34px 36px;display:flex;flex-direction:column;gap:14px}
-.cas-logo{width:64px;height:64px;border-radius:50%;background:#f4f2ea;display:grid;place-items:center;flex:none}
-.cas-logo img{width:46px;height:auto;display:block}
-/* Logo en mot (Crédit Mutuel) : pastille allongée plutôt que ronde. */
-.cas-logo.mot{width:auto;height:52px;padding:0 20px;border-radius:999px;align-self:flex-start}
-.cas-logo.mot img{width:150px}
-.cas-type{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-light)}
-.cas-texte h3{font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);color:#fff;line-height:1.15}
-.cas-texte p{color:#c7ccc6;font-size:.98rem}
-.cas-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.cas-tags span{font-size:.8rem;font-weight:600;color:#eef0ec;border:1px solid rgba(244,242,234,.22);
-  border-radius:999px;padding:6px 12px}
-.cas-points{display:flex;justify-content:center;gap:10px;margin-top:28px}
-.cas-points button{width:10px;height:10px;border-radius:50%;border:0;padding:0;cursor:pointer;
-  background:rgba(244,242,234,.3);transition:transform .2s var(--ease),background-color .2s ease}
-.cas-points button[aria-current="true"]{background:var(--accent-light);transform:scale(1.3)}
-.cas-points button:focus-visible{outline:2px solid var(--accent-light);outline-offset:3px}
-@media (max-width:860px){
-  .cas-head{flex-direction:column;align-items:flex-start}
-  .cas-nav{display:none}
-  .cas{flex-basis:88%;grid-template-columns:1fr;min-height:0}
-  .cas-media{aspect-ratio:16/10}
-  .cas-texte{padding:24px 22px 26px}
-}
-@media (prefers-reduced-motion:reduce){
-  .cas-piste{scroll-behavior:auto}
-}
-
-/* ============================================================
    16. FOOTER
    ============================================================ */
 footer.site{background:var(--green-deep);color:#d7e4db;padding:64px 0 30px}
@@ -1005,295 +426,125 @@ footer ul a:hover{color:#fff}
 .foot-bottom a:hover{color:#fff}
 
 /* ============================================================
-   17. ANIMATIONS AU SCROLL
+   ANIMATIONS ET RESPONSIVE, repris de index.html
    ============================================================ */
-/* ============================================================
-   SOCLE D'ANIMATION  —  reecrit le 28/08/2026
-   Passe de `transition` a `@keyframes`, pour une raison de controle :
-   une transition ne peut pas etre inspectee, alors qu'une animation se
-   FIGE a un instant precis (animation-delay negatif + play-state pause),
-   ce qui permet de la verifier image par image avant de livrer. C'est
-   exactement ce qui manquait quand le trace des icones a du etre
-   abandonne faute de pouvoir le controler.
-   `both` conserve l'etat final : sans lui l'element retombe a l'etat
-   initial des la derniere image jouee.
-   ============================================================ */
-.reveal.d1.in{animation-delay:.08s}
-.reveal.d2.in{animation-delay:.16s}
-.reveal.d3.in{animation-delay:.24s}
-.reveal.d4.in{animation-delay:.32s}
-.reveal.d5.in{animation-delay:.40s}
-@media (prefers-reduced-motion: reduce){
-  .reveal{opacity:1!important;transform:none!important}
-}
-
-/* ============================================================
-   COUCHE D'ANIMATION facon Spline, 01/09/2026
-   ------------------------------------------------------------
-   Regles tenues partout : on n'anime que `transform` et `opacity` ;
-   les entrees passent par @keyframes (verifiables image par image en
-   figeant l'animation) ; chaque effet a une raison. Tout s'annule
-   sous `prefers-reduced-motion`, bloc en fin de section.
-   ============================================================ */
-
-/* --- 1. VOLUMES FLOUS QUI DERIVENT ---------------------------
-   Le decor de profondeur des scenes Spline. Trois masses colorees,
-   tres floutees, qui derivent lentement derriere le contenu. Elles
-   sont en `position:absolute` dans une section en `overflow:hidden`,
-   et ne captent jamais le pointeur. */
-.scene{position:relative;isolation:isolate;overflow:hidden}
-/* On ne remonte QUE le conteneur de contenu. Un `.scene > *` generique
-   forcait `position:relative` sur `.hero-media`, qui est en absolu :
-   la video de fond rentrait dans le flux et poussait tout le hero. */
-.scene > .wrap{position:relative;z-index:1}
-.orbe{position:absolute;z-index:0;border-radius:50%;pointer-events:none;
-  filter:blur(70px);opacity:.5;will-change:transform}
-.orbe-1{width:38vw;height:38vw;left:-8vw;top:-10vw;
-  background:radial-gradient(circle at 35% 35%,var(--green-vivid),transparent 68%);
-  animation:derive-1 26s ease-in-out infinite alternate}
-.orbe-2{width:30vw;height:30vw;right:-6vw;top:18%;
-  background:radial-gradient(circle at 60% 40%,var(--accent-light),transparent 66%);
-  animation:derive-2 32s ease-in-out infinite alternate}
-.orbe-3{width:26vw;height:26vw;left:32%;bottom:-12vw;
-  background:radial-gradient(circle at 50% 50%,var(--green),transparent 70%);
-  animation:derive-3 38s ease-in-out infinite alternate}
-@keyframes derive-1{to{transform:translate3d(6vw,4vw,0) scale(1.14)}}
-@keyframes derive-2{to{transform:translate3d(-5vw,6vw,0) scale(.88)}}
-@keyframes derive-3{to{transform:translate3d(4vw,-5vw,0) scale(1.2)}}
-/* Sur fond sombre les masses doivent rester discretes, sinon elles
-   voilent le texte. */
-.problem .orbe{opacity:.30;filter:blur(84px)}
-
-/* --- 2. PARALLAXE AU CURSEUR ---------------------------------
-   `--mx` et `--my` vont de -1 a 1, ecrits par le script au rythme du
-   navigateur. Chaque plan porte sa propre profondeur, donc sa propre
-   amplitude : c'est ce decalage entre les plans qui fait la 3D. */
-.par{transform:translate3d(calc(var(--mx,0) * var(--z,10px)),
-                           calc(var(--my,0) * var(--z,10px)),0)}
-.hero .orbe-1{--z:26px}
-.hero .orbe-2{--z:-20px}
-.hero .orbe-3{--z:14px}
-
-/* --- 3. CARTES QUI S'INCLINENT -------------------------------
-   La carte pivote de quelques degres vers le curseur, avec un point
-   de fuite. Retour tactile : la surface repond a la main. */
-.tilt-zone{perspective:1100px}
-.tilt{transform:rotateX(calc(var(--ty,0) * -5deg)) rotateY(calc(var(--tx,0) * 5deg))
-      translateZ(0);transform-style:preserve-3d;
-      transition:transform .5s var(--ease)}
-.tilt.actif{transition:transform .09s linear}
-/* Le contenu remonte legerement dans la profondeur au survol : c'est
-   ce detachement qui donne l'epaisseur, pas la rotation seule. */
-.tilt > *{transform:translateZ(0);transition:transform .4s var(--ease)}
-.tilt:hover > *{transform:translateZ(26px)}
-
-/* --- 4. ENTREES AVEC RECUL DANS LA PROFONDEUR ----------------
-   Les elements arrivent de l'arriere-plan au lieu de glisser a plat.
-   Motif : hierarchie, l'oeil suit ce qui avance vers lui. */
 .reveal{opacity:0}
 .reveal.in{animation:rv-profond .72s var(--ease) both}
 @keyframes rv-profond{
   from{opacity:0;transform:translate3d(0,26px,0) scale(.965)}
   to{opacity:1;transform:none}}
-
-/* --- 5. REACTIONS AU SURVOL ----------------------------------- */
-.btn{transition:transform .2s var(--ease),box-shadow .3s var(--ease),background-color .2s ease}
-.btn:active{transform:translateY(1px) scale(.985)}
-.btn-primary:hover{transform:translateY(-2px)}
-.btn svg{transition:transform .3s var(--ease)}
+.reveal.d1.in{animation-delay:.08s}
+.reveal.d2.in{animation-delay:.16s}
+.reveal.d3.in{animation-delay:.24s}
+.reveal.d4.in{animation-delay:.32s}
 .btn:hover svg{transform:translateX(4px)}
-.nav-links a{position:relative}
-.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;
-  background:var(--green);border-radius:2px;transform:scaleX(0);transform-origin:0 50%;
-  transition:transform .32s var(--ease)}
-.nav-links a:hover::after{transform:scaleX(1)}
-
-/* --- 6. LES CHIFFRES DU CONSTAT -------------------------------
-   Le trait se tire au-dessus du chiffre quand la carte entre a
-   l'ecran, en meme temps que le compteur demarre. Sequence de
-   lecture : l'oeil suit le trait, puis lit le nombre. */
-.stat{position:relative}
-.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--accent-light);transform:scaleX(0);transform-origin:0 50%}
-.stat.in::before{animation:rv-trait .9s var(--ease) .12s both}
-@keyframes rv-trait{to{transform:scaleX(1)}}
-
 @media (prefers-reduced-motion: reduce){
-  .orbe{animation:none!important;opacity:.22}
-  .par{transform:none!important}
-  .tilt,.tilt > *,.tilt:hover > *{transform:none!important;transition:none!important}
-  .bcard,.step,.btn,.btn svg{transition:none!important}
-  .btn-primary:hover{transform:none}
-  .nav-links a::after{transition:none}
-  .nav-links a:hover::after{transform:scaleX(1)}
-  .stat::before,.stat.in::before{animation:none;transform:scaleX(1)}
+  .reveal,.reveal.in{opacity:1;transform:none;animation:none}
+  .btn,.btn svg{transition:none}
 }
-
-/* --- Section A propos sur fond brique, 01/09/2026 -----------------------
-   Le degrade impose de reprendre deux couleurs. Mesures sur les trois
-   arrets du degrade (#D4795E, #D4AEA3, #D78168) :
-     texte anthracite      5,02 a 7,79:1   conforme, on n'y touche pas
-     surtitre en creme     1,80 a 2,80:1   ILLISIBLE  -> passe en anthracite
-     coches en vert        1,58 a 2,45:1   ILLISIBLE  -> passent en anthracite
-   L'anthracite est la seule teinte de la charte qui tienne sur les trois
-   arrets a la fois. */
-.about .eyebrow{color:var(--ink)}
-.about .cred{color:var(--ink)}
-.about .cred svg{color:var(--ink)}
-
-/* --- CARTES FLOTTANTES, section Solutions, 01/09/2026 -------------------
-   Les cartes levitent doucement au-dessus du fond. Deux ingredients :
-   une ombre basse et diffuse, qui creuse la distance au fond, et une
-   oscillation verticale lente.
-   Les quatre cartes sont desynchronisees par un delai NEGATIF : elles
-   demarrent chacune a un point different du cycle, sinon elles montent
-   et descendent ensemble, ce qui se lit comme un defaut de rendu.
-   Amplitude volontairement faible (7px) et cycle long : au-dela, le
-   mouvement attire l'oeil plus que le contenu de la carte. */
-.fcard{animation:flottement 7s ease-in-out infinite both;will-change:transform}
-.sc-step:nth-child(1) .fcard{animation-delay:-0.4s}
-.sc-step:nth-child(2) .fcard{animation-delay:-2.1s}
-.sc-step:nth-child(3) .fcard{animation-delay:-3.8s}
-.sc-step:nth-child(4) .fcard{animation-delay:-5.5s}
-@keyframes flottement{
-  0%,100%{transform:translate3d(0,0,0)}
-  50%{transform:translate3d(0,-7px,0)}
-}
-/* L'ombre porte le poids de l'effet : basse, large, tres diffuse. */
-.fcard{box-shadow:0 22px 40px -26px rgba(31,36,33,.45),
-                 0 4px 10px -6px rgba(31,36,33,.10)}
-
-@media (prefers-reduced-motion: reduce){
-  .fcard{animation:none!important;transform:none!important}
-}
-
-/* --- RETARD DES BLOCS AU DEFILEMENT, 01/09/2026 -------------------------
-   Les blocs ne se contentent plus d'apparaitre : ils suivent le
-   defilement avec un temps de retard, et se posent quand ils arrivent au
-   centre de l'ecran. Dans un groupe, chaque bloc a une plage un peu plus
-   longue que son voisin : c'est ce decalage qui donne la trainee, l'oeil
-   lisant le groupe de gauche a droite.
-
-   Techniquement, ce sont des `scroll-driven animations` : le navigateur
-   lie l'animation a la position de l'element dans la fenetre, sans une
-   seule ligne de JavaScript et sans ecouteur de defilement. Tout se joue
-   sur le compositeur, donc le cout est nul meme avec vingt blocs.
-
-   `@supports` garde le repli : la ou `view()` n'existe pas encore
-   (Firefox, anciens Safari), les blocs gardent leur apparition au
-   defilement pilotee par l'IntersectionObserver, deja en place. Rien ne
-   casse, l'effet est simplement absent.
-   ------------------------------------------------------------------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-
-    .bene-grid .bcard.reveal,
-    .bene-grid .bcard.reveal.in,
-    .sol-list.sol-list-row li.reveal,
-    .sol-list.sol-list-row li.reveal.in,
-    .steps .step.reveal,
-    .steps .step.reveal.in,
-    .faq .faq-item.reveal,
-    .faq .faq-item.reveal.in{
-      opacity:1;
-      animation:bloc-retard linear both;
-      animation-timeline:view();
-      animation-range:entry 4% cover 46%;
-    }
-
-    /* Le decalage : chaque voisin se pose un peu plus tard. */
-    .bene-grid .bcard:nth-child(2),
-    .sol-list.sol-list-row li:nth-child(2),
-    .steps .step:nth-child(2),
-    .faq .faq-item:nth-child(2){animation-range:entry 4% cover 54%}
-
-    .bene-grid .bcard:nth-child(3),
-    .sol-list.sol-list-row li:nth-child(3),
-    .steps .step:nth-child(3),
-    .faq .faq-item:nth-child(3){animation-range:entry 4% cover 62%}
-
-    .bene-grid .bcard:nth-child(4),
-    .steps .step:nth-child(4),
-    .faq .faq-item:nth-child(4){animation-range:entry 4% cover 70%}
-
-    .faq .faq-item:nth-child(5){animation-range:entry 4% cover 78%}
-
-    /* Les titres de section suivent aussi, plus discretement : un bloc de
-       texte qui traine autant qu'une carte se lit mal pendant le trajet. */
-    .section-head.reveal,
-    .section-head.reveal.in,
-    .problem-head.reveal,
-    .problem-head.reveal.in{
-      opacity:1;
-      animation:bloc-retard-doux linear both;
-      animation-timeline:view();
-      animation-range:entry 2% cover 40%;
-    }
-  }
-}
-
-@keyframes bloc-retard{
-  from{opacity:0;transform:translate3d(0,64px,0)}
-  60%{opacity:1}
-  to{opacity:1;transform:none}
-}
-@keyframes bloc-retard-doux{
-  from{opacity:0;transform:translate3d(0,28px,0)}
-  70%{opacity:1}
-  to{opacity:1;transform:none}
-}
-
-/* ============================================================
-   18. RESPONSIVE
-   ============================================================ */
 @media (max-width:1000px){
-  .hero-grid,.solution-grid,.about-grid{grid-template-columns:1fr;gap:44px}
-  .hero-visual{order:-1}
-
-  .fmt-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .nav-links{gap:22px}
 }
-@media (max-width:860px){
+@media (max-width:960px){
   .nav-links,.nav-cta .btn{display:none}
   .burger{display:flex}
-  .stat-grid,.steps,.tg{grid-template-columns:1fr}
-  .sol-list.sol-list-row{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr}
   .steps::before{display:none}
   .foot-grid{grid-template-columns:1fr 1fr;gap:34px}
 }
 @media (max-width:560px){
-  .hero{padding:124px 0 70px}
-  .bene-grid{grid-template-columns:1fr}
-  .bene-grid .bcard:nth-child(even){margin-top:0}
-  .fmt-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
-  .float-badge{left:0}
 }
+
+/* ============================================================
+   PAGE PARTICULIERS : propre a cette page
+   ============================================================ */
+/* En-tete : fond creme des le depart, la page n'a pas de hero plein ecran. */
+.phero{padding:140px 0 84px;background:linear-gradient(180deg,var(--cream) 0%,var(--green-soft) 100%)}
+.phero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.phero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);margin:18px 0 22px;text-wrap:balance}
+.phero .lead{margin-bottom:30px}
+.phero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+.phero-trust{list-style:none;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:.92rem;font-weight:500}
+.phero-trust li{display:flex;align-items:center;gap:.5rem}
+.phero-trust svg{width:18px;height:18px;color:var(--green);flex:none}
+.phero .btn-ghost{border-color:rgba(31,36,33,.28)}
+/* Video verticale 9:16, cadree telle quelle : ses textes sont incrustes, aucun recadrage.
+   Largeur bornee par la hauteur d'ecran (moins l'en-tete) pour qu'elle tienne entiere. */
+.pvideo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--ink);
+  aspect-ratio:9/16;width:min(100%,400px,calc((100vh - 170px)*9/16));justify-self:center}
+.pvideo video{width:100%;height:100%;display:block;object-fit:cover}
+
+/* Formules */
+.offres{padding:104px 0;background:#F2F0E7}
+.offres .eyebrow{color:#903b28}
+.offres-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.offre{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);padding:30px 24px 26px;display:flex;flex-direction:column}
+/* 3 lignes depuis le 02/12/2026 : « Programmation, suivi et accompagnement
+   nutritionnel » en prend trois, son prix tombait plus bas que les autres. */
+.offre h3{font-size:1.28rem;line-height:1.2;min-height:3.6em}
+.offre .prix{font-family:var(--serif);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;line-height:1;margin-top:18px;white-space:nowrap}
+.offre .prix small{font-family:var(--sans);font-weight:600;font-size:1rem;letter-spacing:0;color:var(--ink-soft)}
+.offre .cond{font-size:.9rem;color:var(--ink-soft);margin-top:10px;min-height:3.2em;line-height:1.5}
+.offre .cond strong{color:var(--ink);font-weight:700}
+.offre ul{list-style:none;display:flex;flex-direction:column;gap:12px;
+  border-top:1px solid var(--line);padding-top:20px;margin:18px 0 26px}
+.offre li{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;line-height:1.45;color:var(--ink-soft)}
+.offre li svg{width:16px;height:16px;color:var(--green);flex:none;margin-top:3px}
+.offre .btn{margin-top:auto;width:100%;padding:.9rem 1rem}
+.offre.plus{background:var(--green-deep);border-color:var(--green-deep);color:var(--cream)}
+.offre.plus h3,.offre.plus .prix,.offre.plus .cond strong{color:#fff}
+.offre.plus .prix small,.offre.plus .cond,.offre.plus li{color:#e7ede7}
+.offre.plus li svg{color:#fff}
+.offre.plus ul{border-color:rgba(255,255,255,.24)}
+.offres-note{text-align:center;font-size:.92rem;color:var(--ink-soft);margin:30px auto 0;max-width:72ch}
+.presence{margin-top:44px;background:#fff;border-radius:var(--radius);padding:28px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;box-shadow:var(--shadow-soft)}
+.presence h3{font-size:1.28rem;margin-bottom:6px}
+.presence p{color:var(--ink-soft);max-width:62ch}
+.presence .btn{flex:none}
+
+@media (max-width:1100px){
+  .offres-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .offre h3,.offre .cond{min-height:0}
+}
+@media (max-width:860px){
+  .phero{padding:116px 0 64px}
+  .phero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .presence{flex-direction:column;align-items:flex-start}
+  .steps{gap:34px}
+}
+@media (max-width:560px){
+  .offres-grid{grid-template-columns:minmax(0,1fr)}
+  .offres,.process,.about,.faq{padding:76px 0}
+  .phero-ctas .btn,.presence .btn{width:100%}
+}
+/* Menu mobile ferme : son ombre depassait sur le bord droit de la page. */
+.mobile-menu:not(.open){box-shadow:none;visibility:hidden}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
-<!-- ============================================================
-     HEADER
-     ============================================================ -->
 <header class="site" id="site-header">
   <div class="wrap nav-row">
-    <a href="#hero" class="brand" aria-label="ProActif — accueil">
+    <a href="#haut" class="brand" aria-label="ProActif, accueil">
       <img class="mark" src="assets/logo-proactif.png" alt="" aria-hidden="true" />
       <span class="word">Pro<b>A</b>ctif</span>
     </a>
-
     <nav>
       <ul class="nav-links">
-        <li><a href="#probleme">Constat</a></li>
-        <li><a href="#formats">Solutions</a></li>
-        <li><a href="#solution">L'approche</a></li>
-        <li><a href="#sur-le-terrain">Sur le terrain</a></li>
-        <li><a href="#apropos">À propos</a></li>
+        <li><a href="entreprises.html">Entreprises</a></li>
+        <li><a href="#formules">Formules</a></li>
+        <li><a href="#deroule">Comment ça se passe</a></li>
+        <li><a href="#coach">L'équipe</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-
     <div class="nav-cta">
       <a href="#contact" class="btn btn-primary">Être recontacté</a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -1303,364 +554,198 @@ footer ul a:hover{color:#fff}
   </div>
 </header>
 
-<main id="main">
-
-<!-- Menu mobile -->
 <div class="scrim" id="scrim"></div>
 <aside class="mobile-menu" id="mobile-menu">
-  <a href="#probleme">Constat</a>
-  <a href="#formats">Solutions</a>
-  <a href="#solution">L'approche</a>
-  <a href="#sur-le-terrain">Sur le terrain</a>
-  <a href="#apropos">À propos</a>
+  <a href="entreprises.html">Entreprises</a>
+  <a href="#formules">Formules</a>
+  <a href="#deroule">Comment ça se passe</a>
+  <a href="#coach">L'équipe</a>
   <a href="#faq">FAQ</a>
-  <a href="#contact" class="btn btn-primary">Réserver un appel découverte</a>
+  <a href="#contact" class="btn btn-primary">Être recontacté</a>
 </aside>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
-<section class="hero scene" id="hero">
-  <div class="orbe orbe-1 par" aria-hidden="true"></div>
-  <div class="orbe orbe-2 par" aria-hidden="true"></div>
-  <div class="orbe orbe-3 par" aria-hidden="true"></div>
-  <div class="hero-media" aria-hidden="true">
-    <img class="fallback" src="assets/hero-fond.jpg" alt="" />
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-fond.jpg">
-      <source src="assets/hero-fond.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="hero-blob"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <span class="eyebrow reveal">Coaching sportif en entreprise</span>
-      <h1 class="h-display reveal d1">Des équipes en pleine&nbsp;forme,<br/>une entreprise <span class="sr-only">plus performante, plus sereine, plus soudée, plus dynamique et plus attractive.</span><span class="rotator serif-em" aria-hidden="true"><span>plus performante<span class="point">.</span></span><span>plus sereine<span class="point">.</span></span><span>plus soudée<span class="point">.</span></span><span>plus dynamique<span class="point">.</span></span><span>plus attractive<span class="point">.</span></span></span></h1>
-      <div class="hero-trust reveal d3">
-        <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Intervention sur site</span>
-        <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Zéro matériel à prévoir</span>
-        <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Tous niveaux</span>
-      </div>
-      <div class="hero-ctas reveal d4">
-        <a href="#contact" class="btn btn-primary">
-          Testez votre première séance offerte !
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+<main id="main">
 
-<!-- ============================================================
-     RÉFÉRENCES CLIENTS
-     ============================================================ -->
-<section class="clients" aria-labelledby="clients-titre">
-  <div class="wrap">
-    <h2 class="clients-titre" id="clients-titre">ProActif coache leurs équipes</h2>
-    <div class="clients-defile">
-      <div class="clients-piste">
-        <ul class="clients-logos">
-        <li><img class="l-afe" src="assets/clients/afe.svg" alt="AFE Experts, expertise comptable" width="128" height="52" /></li>
-        <li><img class="l-h2p" src="assets/clients/h2p.svg" alt="Habitations de Haute-Provence (H2P)" width="66" height="60" /></li>
-        <li><img class="l-cm" src="assets/clients/credit-mutuel.svg" alt="Crédit Mutuel" width="208" height="26" /></li>
-        </ul>
-        <ul class="clients-logos" aria-hidden="true">
-        <li><img class="l-afe" src="assets/clients/afe.svg" alt="" width="128" height="52" /></li>
-        <li><img class="l-h2p" src="assets/clients/h2p.svg" alt="" width="66" height="60" /></li>
-        <li><img class="l-cm" src="assets/clients/credit-mutuel.svg" alt="" width="208" height="26" /></li>
-        </ul>
-        <ul class="clients-logos" aria-hidden="true">
-        <li><img class="l-afe" src="assets/clients/afe.svg" alt="" width="128" height="52" /></li>
-        <li><img class="l-h2p" src="assets/clients/h2p.svg" alt="" width="66" height="60" /></li>
-        <li><img class="l-cm" src="assets/clients/credit-mutuel.svg" alt="" width="208" height="26" /></li>
-        </ul>
-        <ul class="clients-logos" aria-hidden="true">
-        <li><img class="l-afe" src="assets/clients/afe.svg" alt="" width="128" height="52" /></li>
-        <li><img class="l-h2p" src="assets/clients/h2p.svg" alt="" width="66" height="60" /></li>
-        <li><img class="l-cm" src="assets/clients/credit-mutuel.svg" alt="" width="208" height="26" /></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     PROBLÈME — chiffres marquants
-     ============================================================ -->
-<section class="problem scene" id="probleme">
-  <div class="orbe orbe-1 par" aria-hidden="true"></div>
-  <div class="orbe orbe-2 par" aria-hidden="true"></div>
-  <div class="orbe orbe-3 par" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="problem-head">
-      <span class="eyebrow reveal" style="color:var(--accent-light)">Constat</span>
-      <h2 class="h-section reveal d1" style="margin-top:16px">La sédentarité au bureau coûte cher, <span style="color:var(--accent-light)">bien plus qu'on ne l'imagine.</span></h2>
-      <p class="lead reveal d2" style="margin-top:18px">Stress chronique, fatigue, douleurs liées aux postures, baisse d'énergie : les journées passées assis pèsent sur la santé de vos collaborateurs… et sur la vie de l'entreprise.</p>
-    </div>
-    <div class="stat-grid">
-      <div class="stat reveal">
-        <div class="big"><span data-count="4000" data-sep>0</span><span class="unit"> € / an</span></div>
-        <p class="desc">Coût moyen estimé de l'absentéisme, par salarié et par an, pour l'employeur.</p>
-      </div>
-      <div class="stat reveal d1">
-        <div class="big"><span data-count="87">0</span><span class="unit"> %</span></div>
-        <p class="desc">des maladies professionnelles reconnues sont des troubles musculo-squelettiques (TMS).</p>
-      </div>
-      <div class="stat reveal d2">
-        <div class="big"><span data-count="37.8" data-dec="1">0</span><span class="unit"> %</span></div>
-        <p class="desc">des arrêts de plus de 30 jours viennent de troubles psychologiques, désormais première cause d'arrêt long, en hausse de 25 % depuis 2020.</p>
-      </div>
-    </div>
-    <p class="source reveal">
-</p>
-  </div>
-</section>
-
-<section class="formats" id="formats">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow reveal" style="justify-content:center">Solutions</span>
-      <h2 class="h-section reveal d1" style="margin-top:16px">Des solutions ciblées pour chaque enjeu.</h2>
-      <p class="lead reveal d2">Quatre axes d'intervention, combinables et adaptés aux priorités de vos équipes.</p>
-    </div>
-    <div class="sc" id="sc">
-      <div class="sc-media" aria-hidden="true">
-        <img class="sc-img is-on" src="assets/solutions/tms.jpg" alt="Une salariée s'étire à son bureau pendant une pause" loading="lazy" width="900" height="1125" />
-        <img class="sc-img" src="assets/solutions/stress.jpg" alt="Une salariée prend un moment de calme dans un espace de travail" loading="lazy" width="900" height="1125" />
-        <img class="sc-img" src="assets/solutions/energie.jpg" alt="Une équipe se félicite après une séance" loading="lazy" width="900" height="1125" />
-        <img class="sc-img" src="assets/solutions/cohesion.jpg" alt="Une partie de volley entre collègues sur un terrain extérieur" loading="lazy" width="900" height="1125" />
-      </div>
-      <div class="sc-steps">
-      <div class="sc-step" data-i="0">
-        <div class="fcard">
-        <h3>Prévention des TMS</h3>
-        <p class="pitch">Moins de douleurs et de tensions liées au poste de travail.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Réveil musculaire</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Étirements ciblés</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Posture</li>
-        </ul>
-        </div>
-      </div>
-      <div class="sc-step" data-i="1">
-        <div class="fcard">
-        <h3>Gestion du stress</h3>
-        <p class="pitch">Relâcher la pression et regagner en sérénité au quotidien.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Relaxation active</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Respiration</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Cardio basse intensité</li>
-        </ul>
-        </div>
-      </div>
-      <div class="sc-step" data-i="2">
-        <div class="fcard">
-        <h3>Énergie & productivité</h3>
-        <p class="pitch">Plus de tonus et de concentration tout au long de la journée.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Renforcement musculaire</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Mobilité</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>HIIT</li>
-        </ul>
-        </div>
-      </div>
-      <div class="sc-step" data-i="3">
-        <div class="fcard">
-        <h3>Cohésion d'équipe</h3>
-        <p class="pitch">Renforcer les liens et l'esprit collectif en s'amusant.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Ateliers collectifs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Défis bien-être</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Team building actif</li>
-        </ul>
-        </div>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     SOLUTION — l'approche ProActif
-     ============================================================ -->
-<section class="solution" id="solution">
-  <div class="wrap">
-    <div class="solution-grid">
-    <div class="sol-text">
-      <span class="eyebrow reveal">L'approche ProActif</span>
-      <h2 class="h-section reveal d1">Le sport-santé qui s'invite <span class="em-accent">dans vos bureaux</span>,<br/>sans bouleverser votre organisation.</h2>
-    </div>
-    </div>
-    <ul class="sol-list sol-list-row">
-      <li class="reveal d2"><div><strong>Directement sur site</strong><span>Dans vos locaux, sur le temps qui vous arrange : pause, début ou fin de journée.</span></div></li>
-      <li class="reveal d3"><div><strong>Sur-mesure</strong><span>Un programme construit à partir de vos enjeux, de vos contraintes et du profil de vos équipes.</span></div></li>
-      <li class="reveal d4"><div><strong>Accessible à tous</strong><span>Aucune condition physique requise. Chaque séance s'adapte au rythme de chacun.</span></div></li>
-    </ul>
-
-    <div class="sol-banniere reveal d1" role="presentation"></div>
-
-    <div class="bene-grid">
-      <div class="bcard reveal">
-        <h3>Moins d'absentéisme</h3>
-        <p>Des salariés en meilleure santé physique et mentale, présents et disponibles tout au long de l'année.</p>
-      </div>
-      <div class="bcard reveal d1">
-        <h3>Des équipes plus soudées</h3>
-        <p>Un moment partagé hors du cadre habituel qui crée du lien, casse les silos et renforce la cohésion.</p>
-      </div>
-      <div class="bcard reveal d2">
-        <h3>Plus de concentration</h3>
-        <p>L'activité physique régulière libère le stress, recharge l'énergie et aiguise la concentration au travail.</p>
-      </div>
-      <div class="bcard reveal d3">
-        <h3>Marque employeur renforcée</h3>
-        <p>Une politique bien-être concrète qui valorise votre entreprise, fidélise les talents et facilite le recrutement.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     FORMATS DE SÉANCES — 3 cartes (aucun prix)
-     ============================================================ -->
-<!-- ============================================================
-     CAS CLIENTS — carrousel des prestations
-     ============================================================ -->
-<section class="cas-clients" id="sur-le-terrain" aria-labelledby="cas-titre">
-  <div class="wrap">
-    <div class="cas-head">
-      <div>
-        <span class="eyebrow reveal" style="color:var(--accent-light)">Sur le terrain</span>
-        <h2 class="h-section reveal d1" id="cas-titre" style="margin-top:16px">Ils ont fait bouger leurs équipes</h2>
-        <p class="lead reveal d2">Des séances menées sur site, avec le matériel apporté et un format pensé pour chaque équipe.</p>
-      </div>
-      <div class="cas-nav reveal d2">
-        <button class="cas-fleche" type="button" data-sens="-1" aria-label="Prestation précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="cas-fleche" type="button" data-sens="1" aria-label="Prestation suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-
-    <ul class="cas-piste reveal d2" id="cas-piste" tabindex="0" aria-label="Prestations réalisées, faire défiler horizontalement">
-      <li class="cas" aria-roledescription="diapositive" aria-label="1 sur 3 : séance renfo chez AFE">
-        <div class="cas-media flou" style="--fond:url(assets/cas-clients/seance-renfo-afe.jpg)">
-          <video controls playsinline preload="none" poster="assets/cas-clients/seance-renfo-afe.jpg">
-            <source src="assets/cas-clients/seance-renfo-afe.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="cas-texte">
-          <div class="cas-logo"><img src="assets/clients/afe-marque.svg" alt="" style="width:44px" /></div>
-          <span class="cas-type">Renforcement musculaire</span>
-          <h3>Séance renfo chez AFE</h3>
-          <p>Une séance en extérieur pour l'équipe du cabinet d'expertise comptable : échauffement et mobilité, élastiques, kettlebells, puis gainage collectif.</p>
-          <div class="cas-tags"><span>Sur site</span><span>Matériel fourni</span><span>Tous niveaux</span></div>
-        </div>
-      </li>
-      <li class="cas" aria-roledescription="diapositive" aria-label="2 sur 3 : jeux de confrontation chez H2P">
-        <div class="cas-media">
-          <img src="assets/cas-clients/jeux-confrontation-h2p.jpg" alt="Quentin et l'équipe d'Habitations de Haute-Provence, pouces levés, sur le tapis de la séance" loading="lazy" width="1200" height="1201" style="object-position:50% 35%" />
-        </div>
-        <div class="cas-texte">
-          <div class="cas-logo"><img src="assets/clients/h2p.svg" alt="" style="width:40px" /></div>
-          <span class="cas-type">Jeux de confrontation</span>
-          <h3>Jeux de confrontation chez H2P</h3>
-          <p>Une séance ludique sur tapis pour l'équipe d'Habitations de Haute-Provence : des jeux d'opposition encadrés, pour se dépenser, rire ensemble et renforcer la cohésion.</p>
-          <div class="cas-tags"><span>Cohésion</span><span>Ludique</span><span>Tous niveaux</span></div>
-        </div>
-      </li>
-      <li class="cas" aria-roledescription="diapositive" aria-label="3 sur 3 : séance de cohésion au Crédit Mutuel">
-        <div class="cas-media flou" style="--fond:url(assets/cas-clients/seance-cohesion-credit-mutuel.jpg)">
-          <video controls playsinline preload="none" poster="assets/cas-clients/seance-cohesion-credit-mutuel.jpg">
-            <source src="assets/cas-clients/seance-cohesion-credit-mutuel.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="cas-texte">
-          <div class="cas-logo mot"><img src="assets/clients/credit-mutuel.svg" alt="" /></div>
-          <span class="cas-type">Cohésion d'équipe</span>
-          <h3>Un jeu sur mesure au Crédit Mutuel</h3>
-          <p>Micro-team building conçu pour leur contexte, avec 4 rôles différents selon son envie de s'impliquer.</p>
-          <div class="cas-tags"><span>Cohésion</span><span>Sans transpirer</span><span>Sur mesure</span></div>
-        </div>
-      </li>
-    </ul>
-    <div class="cas-points" id="cas-points" aria-label="Choisir une prestation"></div>
-  </div>
-</section>
-
-<!-- ============================================================
-     À PROPOS — le coach
-     ============================================================ -->
-<section class="about" id="apropos">
-  <div class="wrap about-grid">
-    <div class="about-photo reveal" style="overflow:hidden;box-shadow:var(--shadow)"><img src="assets/quentin.jpg" alt="Quentin, coach sportif et fondateur de ProActif" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+<section class="phero" id="haut">
+  <div class="wrap phero-grid">
     <div>
-      <span class="eyebrow reveal">Le coach</span>
-      <h2 class="h-section reveal d1">Un coach et entraîneur passionné</h2>
-      <p class="reveal d2">Je m'appelle Quentin, j'ai 32 ans et je suis papa de trois enfants. Entraîneur de MMA depuis plusieurs années et coach sportif certifié, j'ai fait du sport mon métier et ma façon d'aider les autres.</p>
-      <p class="reveal d2">J'aime autant guider les débutants et leur donner goût au mouvement, qu'amener les plus aguerris à performer. Je prends beaucoup de plaisir à me former sur de nouvelles disciplines et j'utilise souvent le jeu à travers mon enseignement pour faire adhérer même les plus réticents.</p>
-      <p class="reveal d2">Ma conviction est simple : l'humain est fait pour bouger. Mon rôle, c'est d'y donner goût à vos équipes, avec le sourire.</p>
-      <div class="about-creds reveal d3">
-        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Coach sportif certifié</span>
-        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Entraîneur de MMA</span>
-        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>Approche ludique &amp; gamifiée</span>
+      <span class="eyebrow reveal">Coaching pour les particuliers</span>
+      <h1 class="reveal d1">Un programme sur mesure, là où vous êtes.</h1>
+      <p class="lead reveal d2">Entraînement, suivi, alimentation : vous choisissez la formule, je construis le plan autour de votre objectif, de votre matériel et de votre emploi du temps.</p>
+      <div class="phero-ctas reveal d3">
+        <a href="#formules" class="btn btn-primary">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Poser une question</a>
+      </div>
+      <ul class="phero-trust reveal d4">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg>À domicile, au bureau ou en salle</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg>Avec ou sans matériel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg>Tous niveaux</li>
+      </ul>
+    </div>
+    <div class="pvideo reveal d2">
+      <video id="pvideo" controls muted loop playsinline preload="none" width="720" height="1280" poster="assets/particuliers/presentation-equipe.jpg" aria-label="Vidéo sous-titrée : Quentin se présente et décrit l'accompagnement qu'il mène avec Floriane, des séances intégrées au quotidien et une alimentation saine, pour les personnes à l'emploi du temps chargé">
+        <source src="assets/particuliers/presentation-equipe.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="offres" id="formules">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="justify-content:center">Les formules</span>
+      <h2 class="h-section" style="margin-top:16px">Quatre façons d'avancer.</h2>
+      <p class="lead">En autonomie ou accompagné dans la durée, à vous de choisir.</p>
+    </div>
+    <div class="offres-grid">
+      <article class="offre reveal">
+        <h3>Programmation seule</h3>
+        <p class="prix">100&nbsp;€</p>
+        <p class="cond"><strong>Paiement unique</strong>, sans engagement</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Un programme d'entraînement écrit pour vous</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Adapté à votre niveau, votre matériel et vos disponibilités</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Vous vous entraînez en autonomie</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" data-formule="Programmation seule (100 €)">Choisir cette formule</a>
+      </article>
+      <article class="offre reveal d1">
+        <h3>Programmation + suivi</h3>
+        <p class="prix">160&nbsp;€ <small>/ mois</small></p>
+        <p class="cond"><strong>2 mois minimum</strong>, soit 320&nbsp;€ au total sur cette durée</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Votre programme sur mesure, réajusté selon vos progrès</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Un échange direct avec moi sur WhatsApp</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Des points réguliers pour garder le cap</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" data-formule="Programmation + suivi (160 € / mois)">Choisir cette formule</a>
+      </article>
+      <article class="offre reveal d2">
+        <h3>Accompagnement nutritionnel</h3>
+        <p class="prix">100&nbsp;€ <small>/ mois</small></p>
+        <p class="cond"><strong>Sans engagement</strong>, vous arrêtez quand vous voulez</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Un accompagnement construit autour de votre objectif</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Pensé pour vos habitudes, vos goûts et vos horaires</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Seul, ou en complément de votre entraînement</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" data-formule="Accompagnement nutritionnel (100 € / mois)">Choisir cette formule</a>
+      </article>
+      <article class="offre plus reveal d3">
+        <h3>Programmation, suivi et accompagnement nutritionnel</h3>
+        <p class="prix">220&nbsp;€ <small>/ mois</small></p>
+        <p class="cond"><strong>2 mois minimum</strong>, soit 440&nbsp;€ au total sur cette durée</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Tout le contenu de Programmation + suivi</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Tout le contenu de l'Accompagnement nutritionnel</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>40&nbsp;€ de moins par mois que les deux séparément</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-on-dark" data-formule="Programmation, suivi et accompagnement nutritionnel (220 € / mois)">Choisir cette formule</a>
+      </article>
+    </div>
+    <p class="offres-note">Tarifs en euros TTC. Programmation, suivi et accompagnement nutritionnel se font à distance, vous pouvez donc en profiter où que vous habitiez.</p>
+    <div class="presence reveal">
+      <div>
+        <h3>Vous préférez un coach à vos côtés ?</h3>
+        <p>À Digne-les-Bains et alentours, je viens aussi chez vous ou sur votre lieu de travail, avec le matériel. Dites-moi ce que vous cherchez, je vous fais une proposition.</p>
+      </div>
+      <a href="#contact" class="btn btn-primary" data-formule="Coaching en présentiel">M'en parler</a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="deroule">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:0">
+      <span class="eyebrow" style="justify-content:center">Comment ça se passe</span>
+      <h2 class="h-section" style="margin-top:16px">Du premier message à vos progrès.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Premier échange</h3><p>On parle de votre objectif et de la formule qui vous convient. Sans engagement.</p></div>
+      <div class="step reveal d1"><div class="n">2</div><h3>Point de départ</h3><p>Niveau, matériel, emploi du temps, contraintes : je pars de votre réalité.</p></div>
+      <div class="step reveal d2"><div class="n">3</div><h3>Votre plan</h3><p>Vous démarrez votre programme, votre accompagnement nutritionnel, ou les deux.</p></div>
+      <div class="step reveal d3"><div class="n">4</div><h3>Le suivi</h3><p>Avec une formule suivie, on échange et j'ajuste au fil de vos progrès.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="coach">
+  <div class="wrap equipe">
+    <div class="equipe-head">
+      <span class="eyebrow reveal">L'équipe</span>
+    </div>
+    <div class="equipe-row equipe-row--inverse">
+      <div class="about-photo reveal" style="overflow:hidden;box-shadow:var(--shadow)"><img src="assets/particuliers/quentin-portrait.jpg" alt="Quentin, coach sportif et fondateur de ProActif" width="640" height="800" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+      <div>
+        <h2 class="reveal">Quentin, coach sportif</h2>
+        <p class="reveal d1">Je m'appelle Quentin, j'ai 32 ans. Entraîneur de MMA depuis plusieurs années et coach sportif certifié, j'ai fait du sport mon métier et ma façon d'aider les autres.</p>
+        <p class="reveal d2">J'aime autant guider les débutants et leur donner goût au mouvement, qu'amener les plus aguerris à performer.</p>
+      </div>
+    </div>
+    <div class="equipe-row">
+      <div class="about-photo reveal" style="overflow:hidden;box-shadow:var(--shadow)"><img src="assets/floriane.jpg" alt="Floriane, éducatrice en nutrition" width="640" height="800" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+      <div>
+        <h2 class="reveal">Floriane, coach en nutrition</h2>
+        <p class="reveal d1">Éducatrice en nutrition et animatrice d'ateliers de cuisine, étudiante en BTS diététique et passionnée de cuisine de saison et de plantes sauvages comestibles.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     FAQ
-     ============================================================ -->
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow reveal" style="justify-content:center">Questions fréquentes</span>
-      <h2 class="h-section reveal d1" style="margin-top:16px">Tout ce qu'il faut savoir avant de se lancer.</h2>
+      <h2 class="h-section reveal d1" style="margin-top:16px">Avant de vous lancer.</h2>
     </div>
     <div class="faq-wrap">
       <div class="faq-item reveal">
-        <button class="faq-q">Faut-il prévoir du matériel ou un équipement particulier ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><p>Non, rien à prévoir de votre côté. J'apporte tout le nécessaire et les séances sont conçues pour se pratiquer en tenue de ville. Un simple espace dégagé suffit, une salle de réunion ou un open space fonctionnent très bien.</p></div>
+        <button class="faq-q" aria-expanded="false">Faut-il une salle de sport ou du matériel ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Non. Le programme part de ce que vous avez : une salle équipée, deux haltères dans le salon ou simplement votre poids de corps.</p></div>
       </div>
-      <div class="faq-item reveal d1">
-        <button class="faq-q">Combien de temps dure une séance ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><p>Les formats sont volontairement courts pour s'intégrer dans une journée de travail. La durée exacte se définit ensemble selon vos contraintes et le format choisi : un réveil musculaire ou une pause active restent brefs, un atelier de cohésion peut être plus long.</p></div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Je débute ou je reprends, est-ce pour moi ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Oui. Le programme est construit à partir de votre niveau du moment, puis il monte en difficulté à votre rythme. Si vous avez une douleur, une pathologie ou un long arrêt derrière vous, prenez d'abord l'avis de votre médecin.</p></div>
       </div>
-      <div class="faq-item reveal d2">
-        <button class="faq-q">Combien de participants peut-on accueillir ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><p>Des petites équipes aux groupes plus importants, les séances s'adaptent. Pour les grands effectifs, j'organise plusieurs créneaux ou plusieurs groupes afin que chacun profite pleinement de l'intervention.</p></div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Quelle différence entre la programmation seule et le suivi ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Avec la programmation seule, vous recevez votre programme et vous le déroulez en autonomie. Avec le suivi, on échange entre les séances, on fait le point régulièrement et j'ajuste le programme selon vos progrès, votre fatigue et votre agenda.</p></div>
       </div>
-      <div class="faq-item reveal d3">
-        <button class="faq-q">Où se déroulent les séances ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><p>Directement dans vos locaux, à Digne-les-Bains et dans tout le département des Alpes de Haute Provence. Je me déplace sur site : c'est tout l'intérêt de ProActif, vos équipes n'ont pas à se déplacer ni à perdre de temps.</p></div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Pourquoi 2 mois minimum pour les formules avec suivi ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Parce qu'un programme se règle en avançant. Il faut quelques semaines pour trouver les bonnes charges et le bon rythme, puis du temps pour en voir les effets.</p></div>
       </div>
-      <div class="faq-item reveal d4">
-        <button class="faq-q">Comment s'organise la mise en place ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><p>Tout commence par une séance test que j'adapte à votre entreprise. Si l'équipe est réceptive, vous commandez votre pack de séances et on vérifie ensemble votre éligibilité aux financements existants.</p></div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">L'accompagnement nutritionnel remplace-t-il un suivi médical ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Non. Il s'adresse à des adultes en bonne santé et ne constitue ni un diagnostic, ni un régime thérapeutique, ni une prescription. En cas de pathologie, de grossesse, d'allergie ou de trouble du comportement alimentaire, adressez-vous à un médecin ou à un diététicien.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Je n'habite pas Digne-les-Bains, est-ce possible ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Oui pour les quatre formules, qui se font à distance. Le coaching à domicile ou au bureau se limite à Digne-les-Bains et ses alentours.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
 </main>
 
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#hero" class="brand">
+        <a href="#haut" class="brand">
           <img class="mark" src="assets/logo-proactif.png" alt="" aria-hidden="true" />
           <span class="word">Pro<b>A</b>ctif</span>
         </a>
-        <p class="foot-about">Le sport-santé en entreprise, directement dans vos locaux. Pour des équipes plus en forme, plus soudées et plus engagées.</p>
+        <p class="foot-about">Entraînement, suivi et accompagnement nutritionnel sur mesure. À distance, ou à vos côtés à Digne-les-Bains et alentours.</p>
       </div>
       <div>
         <h4>Le site</h4>
         <ul>
-          <li><a href="#solution">L'approche</a></li>
-            <li><a href="#formats">Solutions</a></li>
-          <li><a href="#sur-le-terrain">Sur le terrain</a></li>
+          <li><a href="entreprises.html">Entreprises</a></li>
+          <li><a href="#formules">Formules</a></li>
+          <li><a href="#deroule">Comment ça se passe</a></li>
+          <li><a href="#coach">L'équipe</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -1669,7 +754,7 @@ footer ul a:hover{color:#fff}
         <ul>
           <li class="ci">Digne-les-Bains</li>
           <li class="ci">Alpes-de-Haute-Provence</li>
-          <li class="ci">Déplacements sur site</li>
+          <li class="ci">À distance pour les particuliers</li>
         </ul>
       </div>
       <div class="foot-contact">
@@ -1685,9 +770,6 @@ footer ul a:hover{color:#fff}
   </div>
 </footer>
 
-<!-- ============================================================
-     CONTACT : bouton permanent + panneau de choix
-     ============================================================ -->
 <div class="contact-panel" id="contact" role="dialog" aria-labelledby="cp-titre">
   <div class="cp-view-choix">
   <div class="cp-head">
@@ -1723,21 +805,14 @@ footer ul a:hover{color:#fff}
     <form class="cp-form" id="contact-form" novalidate>
       <!-- Anti-spam : champ piege invisible (honeypot). Un robot qui le coche est rejete par Web3Forms. -->
       <input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <div class="row">
-        <div class="field">
+      <div class="field">
           <label for="f-nom">Nom & prénom <span class="req">*</span></label>
           <input type="text" id="f-nom" name="nom" autocomplete="name" />
           <span class="msg">Merci d'indiquer votre nom.</span>
-        </div>
-        <div class="field">
-          <label for="f-entreprise">Entreprise <span class="req">*</span></label>
-          <input type="text" id="f-entreprise" name="entreprise" autocomplete="organization" />
-          <span class="msg">Merci d'indiquer votre entreprise.</span>
-        </div>
       </div>
       <div class="row">
         <div class="field">
-          <label for="f-email">Email professionnel <span class="req">*</span></label>
+          <label for="f-email">Email <span class="req">*</span></label>
           <input type="email" id="f-email" name="email" autocomplete="email" />
           <span class="msg">Merci d'indiquer un email valide.</span>
         </div>
@@ -1748,19 +823,19 @@ footer ul a:hover{color:#fff}
         </div>
       </div>
       <div class="field">
-        <label for="f-effectif">Nombre de salariés</label>
-        <select id="f-effectif" name="effectif">
-          <option value="">Sélectionnez…</option>
-          <option>1 à 10</option>
-          <option>11 à 50</option>
-          <option>51 à 200</option>
-          <option>201 à 500</option>
-          <option>Plus de 500</option>
+        <label for="f-formule">Formule souhaitée</label>
+        <select id="f-formule" name="formule">
+          <option value="">Je ne sais pas encore</option>
+          <option>Programmation seule (100 €)</option>
+          <option>Programmation + suivi (160 € / mois)</option>
+          <option>Accompagnement nutritionnel (100 € / mois)</option>
+          <option>Programmation, suivi et accompagnement nutritionnel (220 € / mois)</option>
+          <option>Coaching en présentiel</option>
         </select>
       </div>
       <div class="field">
         <label for="f-message">Votre message</label>
-        <textarea id="f-message" name="message" placeholder="Parlez-moi de vos équipes, de vos enjeux, de ce que vous aimeriez mettre en place…"></textarea>
+        <textarea id="f-message" name="message" placeholder="Votre objectif, votre matériel, vos disponibilités… Les questions de santé, on en parlera de vive voix."></textarea>
       </div>
       <button type="submit" class="btn btn-primary" id="contact-submit">
         Envoyer ma demande
@@ -1781,9 +856,6 @@ footer ul a:hover{color:#fff}
   <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
 
-<!-- ============================================================
-     JS — interactions
-     ============================================================ -->
 <script>
 (function(){
   "use strict";
@@ -1872,12 +944,10 @@ footer ul a:hover{color:#fff}
 
     var valid = true;
     var nom = document.getElementById('f-nom');
-    var ent = document.getElementById('f-entreprise');
     var mail = document.getElementById('f-email');
     var tel = document.getElementById('f-tel');
 
     var nomOk = nom.value.trim().length > 1; showError(nom.closest('.field'), !nomOk); valid = valid && nomOk;
-    var entOk = ent.value.trim().length > 0; showError(ent.closest('.field'), !entOk); valid = valid && entOk;
     var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim()); showError(mail.closest('.field'), !mailOk); valid = valid && mailOk;
     // telephone facultatif : valide seulement s'il est rempli
     var telVal = tel.value.trim();
@@ -1891,14 +961,13 @@ footer ul a:hover{color:#fff}
 
     var payload = {
       access_key: WEB3FORMS_KEY,
-      subject: "Nouvelle demande depuis le site ProActif",
+      subject: "Nouvelle demande PARTICULIER depuis le site ProActif",
       from_name: "Site ProActif",
       botcheck: document.getElementById('botcheck').checked,
       nom: nom.value.trim(),
-      entreprise: ent.value.trim(),
       email: mail.value.trim(),
       telephone: telVal,
-      effectif: document.getElementById('f-effectif').value,
+      formule: document.getElementById('f-formule').value,
       message: document.getElementById('f-message').value.trim()
     };
 
@@ -1943,26 +1012,6 @@ footer ul a:hover{color:#fff}
     });
   });
 
-  /* ---- Defilement a media fixe : l'image suit l'axe lu ---- */
-  var sc = document.getElementById("sc");
-  if (sc && "IntersectionObserver" in window) {
-    var etapes = [].slice.call(sc.querySelectorAll(".sc-step"));
-    var imgs = [].slice.call(sc.querySelectorAll(".sc-img"));
-    /* La fenetre d'observation est reduite a une bande centrale : l'axe
-       actif est celui qui occupe le milieu de l'ecran, pas celui qui vient
-       d'y entrer par le bas. Sans cela l'image change trop tot. */
-    var io2 = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var k = +en.target.dataset.i;
-        etapes.forEach(function (e, n) { e.classList.toggle("is-on", n === k); });
-        imgs.forEach(function (im, n) { im.classList.toggle("is-on", n === k); });
-      });
-    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-    etapes.forEach(function (e) { io2.observe(e); });
-    etapes[0].classList.add("is-on");
-  }
-
   /* ---- Révélations au scroll (IntersectionObserver) ---- */
   var reveals = document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
@@ -1976,49 +1025,15 @@ footer ul a:hover{color:#fff}
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---- Compteurs animés ---- */
-  function animateCount(el){
-    var target = parseFloat(el.getAttribute('data-count'));
-    var suffix = el.getAttribute('data-suffix') || '';
-    var sep = el.hasAttribute('data-sep');
-    // `data-dec` : nombre de decimales. Sans lui le compteur arrondit, ce qui
-    // transformait 37,8 % en 38 % et faisait mentir la source.
-    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-    var dur = 1400, start = null;
-    function fmt(n){
-      if(dec > 0) return n.toLocaleString('fr-FR', {minimumFractionDigits: dec, maximumFractionDigits: dec});
-      n = Math.round(n);
-      if(sep) return n.toLocaleString('fr-FR');
-      return n;
-    }
-    function tick(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts-start)/dur, 1);
-      var eased = 1 - Math.pow(1-p, 3);
-      el.textContent = fmt(target*eased) + suffix;
-      if(p<1) requestAnimationFrame(tick);
-      else el.textContent = fmt(target) + suffix;
-    }
-    requestAnimationFrame(tick);
-  }
-  var counters = document.querySelectorAll('[data-count]');
-  if('IntersectionObserver' in window){
-    var cio = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
-      });
-    }, {threshold:0.6});
-    counters.forEach(function(el){ cio.observe(el); });
-  } else {
-    counters.forEach(function(el){ animateCount(el); });
-  }
-
   /* ---- Lien de navigation actif ----
      Observe chaque section et retient la derniere entree dans la bande
      haute de l'ecran. Remplace un handler `scroll` qui appelait
      `offsetTop` sur toutes les sections a chaque image. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var sections = navLinks.map(function (a) {
+    var h = a.getAttribute('href');
+    return h.charAt(0) === '#' ? document.querySelector(h) : null;
+  });
   var visibles = {};
   var sio = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { visibles[en.target.id] = en.isIntersecting; });
@@ -2036,132 +1051,35 @@ footer ul a:hover{color:#fff}
       var open = item.classList.contains('open');
       // fermer les autres
       document.querySelectorAll('.faq-item.open').forEach(function(o){
-        if(o!==item){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+        if(o!==item){ o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); o.querySelector('.faq-a').style.maxHeight = null; }
       });
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
       if(open){ item.classList.remove('open'); a.style.maxHeight = null; }
       else { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
     });
   });
 
-
-
-  /* ============================================================
-     PARALLAXE ET INCLINAISON (facon Spline)
-     ------------------------------------------------------------
-     Un seul ecouteur `pointermove` pour toute la page, et une seule
-     ecriture par image via requestAnimationFrame. On n'ecrit que des
-     variables CSS : c'est le compositeur qui applique la transformee,
-     rien ne repasse par la mise en page.
-     Desactive au premier chargement si l'appareil n'a pas de vrai
-     pointeur (un doigt n'a pas de position au repos) et sous
-     `prefers-reduced-motion`.
-     ============================================================ */
-  var motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finPointeur = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (motionOK && finPointeur) {
-    var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
-    var cartes = Array.prototype.slice.call(document.querySelectorAll('.tilt'));
-    var souris = { x: 0, y: 0 };
-    var enAttente = false;
-    var carteActive = null;
-
-    function appliquer() {
-      enAttente = false;
-      // Parallaxe : chaque scene visible recoit la position du curseur
-      // ramenee a l'intervalle -1 / 1 par rapport a son propre cadre.
-      scenes.forEach(function (sc) {
-        var r = sc.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;   // hors ecran, on passe
-        var mx = (souris.x - (r.left + r.width / 2)) / (r.width / 2);
-        var my = (souris.y - (r.top + r.height / 2)) / (r.height / 2);
-        sc.style.setProperty('--mx', Math.max(-1, Math.min(1, mx)).toFixed(3));
-        sc.style.setProperty('--my', Math.max(-1, Math.min(1, my)).toFixed(3));
-      });
-      // Inclinaison : seule la carte sous le curseur travaille.
-      if (carteActive) {
-        var rc = carteActive.getBoundingClientRect();
-        var tx = (souris.x - (rc.left + rc.width / 2)) / (rc.width / 2);
-        var ty = (souris.y - (rc.top + rc.height / 2)) / (rc.height / 2);
-        carteActive.style.setProperty('--tx', Math.max(-1, Math.min(1, tx)).toFixed(3));
-        carteActive.style.setProperty('--ty', Math.max(-1, Math.min(1, ty)).toFixed(3));
-      }
-    }
-
-    addEventListener('pointermove', function (e) {
-      souris.x = e.clientX; souris.y = e.clientY;
-      if (!enAttente) { enAttente = true; requestAnimationFrame(appliquer); }
-    }, { passive: true });
-
-    cartes.forEach(function (c) {
-      c.addEventListener('pointerenter', function () {
-        carteActive = c; c.classList.add('actif');
-      });
-      c.addEventListener('pointerleave', function () {
-        // on relache : la carte revient a plat avec la transition longue
-        c.classList.remove('actif');
-        c.style.setProperty('--tx', 0); c.style.setProperty('--ty', 0);
-        if (carteActive === c) carteActive = null;
-      });
+  /* ---- Bouton d'une formule : ouvre directement le formulaire,
+     formule deja choisie ---- */
+  document.querySelectorAll('[data-formule]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.getElementById('f-formule').value = b.getAttribute('data-formule');
+      setFormView(true);
     });
-  }
+  });
 
-  /* ---- Cas clients : carrousel ----
-     Le defilement est natif (scroll-snap). Ce script ajoute les fleches,
-     les points, et met en pause une video qui sort de l'ecran. La carte
-     active est celle dont le bord gauche est le plus proche de celui de
-     la piste. */
-  var piste = document.getElementById('cas-piste');
-  if (piste) {
-    var cas = Array.prototype.slice.call(piste.querySelectorAll('.cas'));
-    var points = document.getElementById('cas-points');
-    var fleches = document.querySelectorAll('.cas-fleche');
-    cas.forEach(function (c, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Prestation ' + (i + 1) + ' sur ' + cas.length);
-      b.addEventListener('click', function () { aller(i); });
-      points.appendChild(b);
-    });
-    function actif() {
-      var gauche = piste.getBoundingClientRect().left, best = 0, d = Infinity;
-      cas.forEach(function (c, i) {
-        var e = Math.abs(c.getBoundingClientRect().left - gauche);
-        if (e < d) { d = e; best = i; }
-      });
-      return best;
-    }
-    function aller(i) {
-      i = Math.max(0, Math.min(cas.length - 1, i));
-      piste.scrollTo({ left: cas[i].offsetLeft - piste.offsetLeft, behavior: motionOK ? 'smooth' : 'instant' });
-    }
-    function majCas() {
-      var a = actif();
-      points.querySelectorAll('button').forEach(function (b, i) {
-        b.setAttribute('aria-current', i === a ? 'true' : 'false');
-      });
-      var fin = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4;
-      fleches[0].disabled = piste.scrollLeft <= 4;
-      fleches[1].disabled = fin;
-      cas.forEach(function (c, i) {
-        var v = c.querySelector('video');
-        if (v && i !== a && !v.paused) v.pause();
-      });
-    }
-    fleches.forEach(function (f) {
-      f.addEventListener('click', function () { aller(actif() + Number(f.dataset.sens)); });
-    });
-    piste.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); aller(actif() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); aller(actif() - 1); }
-    });
-    var attente = null;
-    piste.addEventListener('scroll', function () {
-      if (attente) cancelAnimationFrame(attente);
-      attente = requestAnimationFrame(majCas);
-    }, { passive: true });
-    window.addEventListener('resize', majCas);
-    majCas();
+  /* ---- Video : lecture muette quand elle est a l'ecran, pause sinon.
+     Jamais lancee d'office sous prefers-reduced-motion. Si le visiteur
+     la met lui-meme en pause, on ne la relance pas. ---- */
+  var pv = document.getElementById('pvideo');
+  if(pv && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var auto = false, stop = false;
+    pv.addEventListener('pause', function(){ if(!auto) stop = true; auto = false; });
+    pv.addEventListener('play', function(){ stop = false; });
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){ if(!stop){ var p = pv.play(); if(p) p.catch(function(){}); } }
+      else if(!pv.paused){ auto = true; pv.pause(); }
+    }, {threshold:0.4}).observe(pv);
   }
 
   /* ---- Année dynamique ---- */
