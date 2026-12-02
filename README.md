@@ -34,7 +34,9 @@ CTA + formulaire de contact · Footer.
 ## À personnaliser avant publication
 
 - **Coordonnées** : email `contact@proactifcoaching.fr` (footer). Téléphone
-  retiré du site à la demande de Quentin (non publié).
+  retiré du site à la demande de Quentin (non publié). Le panneau de contact l'avait
+  réintroduit (boutons WhatsApp et appel) : **retiré à nouveau le 02/12/2026, ne jamais le remettre**,
+  ni en lien `tel:`, ni en lien `wa.me` (qui contient le numéro en clair).
 - **Chiffres du "constat"** (4 000 €, 87 %, 7 h) : ordres de grandeur d'études de
   référence, à vérifier et sourcer avant publication.
 - **Mentions légales / Politique de confidentialité** : liens vides à compléter (footer).
