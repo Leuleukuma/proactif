@@ -13,6 +13,8 @@ Claude Design puis implémenté ici.
   modification du socle est à reporter des deux côtés.
 - La balise `google-site-verification` (Search Console) doit rester sur `index.html` :
   Google la cherche sur la page d'accueil.
+- **Tutoiement sur `index.html` (particuliers), vouvoiement sur `entreprises.html`**, décision du
+  02/12/2026. Les pages légales restent au vous.
 - Nutrition : on écrit « accompagnement nutritionnel », jamais « plan nutritionnel »
   ni « nutritionniste » (titres et actes réglementés), décision du 02/12/2026.
 - `assets/` — logo, visuel hero, photo de la section "L'approche"
