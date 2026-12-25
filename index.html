@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <link rel="canonical" href="https://proactifcoaching.fr/" />
-<meta name="description" content="Programme d'entraînement sur mesure, suivi à distance et accompagnement nutritionnel avec un coach sportif de Digne-les-Bains. Quatre formules, à partir de 100 €." />
+<meta name="description" content="Programme d'entraînement sur mesure, suivi à distance et accompagnement nutritionnel avec un coach sportif de Digne-les-Bains. Coaching à distance, où que tu habites." />
 <link rel="stylesheet" href="/fonts/fonts.css" />
 
 <!-- Page ajoutee le 24/11/2026. Le socle (couleurs, boutons, en-tete, panneau
@@ -478,50 +478,14 @@ footer ul a:hover{color:#fff}
   aspect-ratio:9/16;width:min(100%,400px,calc((100vh - 170px)*9/16));justify-self:center}
 .pvideo video{width:100%;height:100%;display:block;object-fit:cover}
 
-/* Formules */
-.offres{padding:104px 0;background:#F2F0E7}
-.offres .eyebrow{color:#903b28}
-.offres-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
-.offre{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);
-  box-shadow:var(--shadow-soft);padding:30px 24px 26px;display:flex;flex-direction:column}
-/* 3 lignes depuis le 02/12/2026 : « Programmation, suivi et accompagnement
-   nutritionnel » en prend trois, son prix tombait plus bas que les autres. */
-.offre h3{font-size:1.28rem;line-height:1.2;min-height:3.6em}
-.offre .prix{font-family:var(--serif);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;line-height:1;margin-top:18px;white-space:nowrap}
-.offre .prix small{font-family:var(--sans);font-weight:600;font-size:1rem;letter-spacing:0;color:var(--ink-soft)}
-.offre .cond{font-size:.9rem;color:var(--ink-soft);margin-top:10px;min-height:3.2em;line-height:1.5}
-.offre .cond strong{color:var(--ink);font-weight:700}
-.offre ul{list-style:none;display:flex;flex-direction:column;gap:12px;
-  border-top:1px solid var(--line);padding-top:20px;margin:18px 0 26px}
-.offre li{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;line-height:1.45;color:var(--ink-soft)}
-.offre li svg{width:16px;height:16px;color:var(--green);flex:none;margin-top:3px}
-.offre .btn{margin-top:auto;width:100%;padding:.9rem 1rem}
-.offre.plus{background:var(--green-deep);border-color:var(--green-deep);color:var(--cream)}
-.offre.plus h3,.offre.plus .prix,.offre.plus .cond strong{color:#fff}
-.offre.plus .prix small,.offre.plus .cond,.offre.plus li{color:#e7ede7}
-.offre.plus li svg{color:#fff}
-.offre.plus ul{border-color:rgba(255,255,255,.24)}
-.offres-note{text-align:center;font-size:.92rem;color:var(--ink-soft);margin:30px auto 0;max-width:72ch}
-.presence{margin-top:44px;background:#fff;border-radius:var(--radius);padding:28px 32px;
-  display:flex;align-items:center;justify-content:space-between;gap:28px;box-shadow:var(--shadow-soft)}
-.presence h3{font-size:1.28rem;margin-bottom:6px}
-.presence p{color:var(--ink-soft);max-width:62ch}
-.presence .btn{flex:none}
-
-@media (max-width:1100px){
-  .offres-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .offre h3,.offre .cond{min-height:0}
-}
 @media (max-width:860px){
   .phero{padding:116px 0 64px}
   .phero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
-  .presence{flex-direction:column;align-items:flex-start}
   .steps{gap:34px}
 }
 @media (max-width:560px){
-  .offres-grid{grid-template-columns:minmax(0,1fr)}
-  .offres,.process,.about,.faq{padding:76px 0}
-  .phero-ctas .btn,.presence .btn{width:100%}
+  .process,.about,.faq{padding:76px 0}
+  .phero-ctas .btn{width:100%}
 }
 /* Menu mobile ferme : son ombre depassait sur le bord droit de la page. */
 .mobile-menu:not(.open){box-shadow:none;visibility:hidden}
@@ -539,7 +503,6 @@ footer ul a:hover{color:#fff}
     <nav>
       <ul class="nav-links">
         <li><a href="entreprises.html">Entreprises</a></li>
-        <li><a href="#formules">Formules</a></li>
         <li><a href="#deroule">Comment ça se passe</a></li>
         <li><a href="#coach">L'équipe</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -557,7 +520,6 @@ footer ul a:hover{color:#fff}
 <div class="scrim" id="scrim"></div>
 <aside class="mobile-menu" id="mobile-menu">
   <a href="entreprises.html">Entreprises</a>
-  <a href="#formules">Formules</a>
   <a href="#deroule">Comment ça se passe</a>
   <a href="#coach">L'équipe</a>
   <a href="#faq">FAQ</a>
@@ -569,12 +531,12 @@ footer ul a:hover{color:#fff}
 <section class="phero" id="haut">
   <div class="wrap phero-grid">
     <div>
-      <span class="eyebrow reveal">Coaching pour les particuliers</span>
+      <span class="eyebrow reveal">Coaching et suivi en ligne</span>
       <h1 class="reveal d1">Un programme sur mesure, là où tu es.</h1>
-      <p class="lead reveal d2">Entraînement, suivi, alimentation : tu choisis la formule, je construis le plan autour de ton objectif, de ton matériel et de ton emploi du temps.</p>
+      <p class="lead reveal d2">Entraînement, suivi, alimentation : je construis ton plan autour de ton objectif, de ton matériel et de ton emploi du temps, et je te suis à distance, où que tu habites.</p>
       <div class="phero-ctas reveal d3">
-        <a href="#formules" class="btn btn-primary">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#contact" class="btn btn-ghost">Poser une question</a>
+        <a href="#contact" class="btn btn-primary">Premier échange gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#deroule" class="btn btn-ghost">Comment ça se passe</a>
       </div>
       <ul class="phero-trust reveal d4">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg>À domicile, au bureau ou en salle</li>
@@ -590,70 +552,6 @@ footer ul a:hover{color:#fff}
   </div>
 </section>
 
-<section class="offres" id="formules">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" style="justify-content:center">Les formules</span>
-      <h2 class="h-section" style="margin-top:16px">Quatre façons d'avancer.</h2>
-      <p class="lead">En autonomie ou accompagné dans la durée, à toi de choisir.</p>
-    </div>
-    <div class="offres-grid">
-      <article class="offre reveal">
-        <h3>Programmation seule</h3>
-        <p class="prix">100&nbsp;€</p>
-        <p class="cond"><strong>Paiement unique</strong>, sans engagement</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Un programme d'entraînement écrit pour toi</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Adapté à ton niveau, ton matériel et tes disponibilités</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Tu t'entraînes en autonomie</span></li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-formule="Programmation seule (100 €)">Choisir cette formule</a>
-      </article>
-      <article class="offre reveal d1">
-        <h3>Programmation + suivi</h3>
-        <p class="prix">160&nbsp;€ <small>/ mois</small></p>
-        <p class="cond"><strong>2 mois minimum</strong>, soit 320&nbsp;€ au total sur cette durée</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Ton programme sur mesure, réajusté selon tes progrès</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Un échange direct avec moi sur WhatsApp</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Des points réguliers pour garder le cap</span></li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-formule="Programmation + suivi (160 € / mois)">Choisir cette formule</a>
-      </article>
-      <article class="offre reveal d2">
-        <h3>Accompagnement nutritionnel</h3>
-        <p class="prix">100&nbsp;€ <small>/ mois</small></p>
-        <p class="cond"><strong>Sans engagement</strong>, tu arrêtes quand tu veux</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Un accompagnement construit autour de ton objectif</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Pensé pour tes habitudes, tes goûts et tes horaires</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Seul, ou en complément de ton entraînement</span></li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-formule="Accompagnement nutritionnel (100 € / mois)">Choisir cette formule</a>
-      </article>
-      <article class="offre plus reveal d3">
-        <h3>Programmation, suivi et accompagnement nutritionnel</h3>
-        <p class="prix">220&nbsp;€ <small>/ mois</small></p>
-        <p class="cond"><strong>2 mois minimum</strong>, soit 440&nbsp;€ au total sur cette durée</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Tout le contenu de Programmation + suivi</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>Tout le contenu de l'Accompagnement nutritionnel</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg><span>40&nbsp;€ de moins par mois que les deux séparément</span></li>
-        </ul>
-        <a href="#contact" class="btn btn-on-dark" data-formule="Programmation, suivi et accompagnement nutritionnel (220 € / mois)">Choisir cette formule</a>
-      </article>
-    </div>
-    <p class="offres-note">Tarifs en euros TTC. Programmation, suivi et accompagnement nutritionnel se font à distance, tu peux donc en profiter où que tu habites.</p>
-    <div class="presence reveal">
-      <div>
-        <h3>Tu préfères un coach à tes côtés ?</h3>
-        <p>À Digne-les-Bains et alentours, je viens aussi chez toi ou sur ton lieu de travail, avec le matériel. Dis-moi ce que tu cherches, je te fais une proposition.</p>
-      </div>
-      <a href="#contact" class="btn btn-primary" data-formule="Coaching en présentiel">M'en parler</a>
-    </div>
-  </div>
-</section>
-
 <section class="process" id="deroule">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:0">
@@ -661,10 +559,10 @@ footer ul a:hover{color:#fff}
       <h2 class="h-section" style="margin-top:16px">Du premier message à tes progrès.</h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="n">1</div><h3>Premier échange</h3><p>On parle de ton objectif et de la formule qui te convient. Sans engagement.</p></div>
+      <div class="step reveal"><div class="n">1</div><h3>Premier échange</h3><p>On parle de ton objectif et de ce dont tu as besoin. Sans engagement.</p></div>
       <div class="step reveal d1"><div class="n">2</div><h3>Point de départ</h3><p>Niveau, matériel, emploi du temps, contraintes : je pars de ta réalité.</p></div>
       <div class="step reveal d2"><div class="n">3</div><h3>Ton plan</h3><p>Tu démarres ton programme, ton accompagnement nutritionnel, ou les deux.</p></div>
-      <div class="step reveal d3"><div class="n">4</div><h3>Le suivi</h3><p>Avec une formule suivie, on échange et j'ajuste au fil de tes progrès.</p></div>
+      <div class="step reveal d3"><div class="n">4</div><h3>Le suivi</h3><p>Si tu as pris le suivi, on échange et j'ajuste au fil de tes progrès.</p></div>
     </div>
   </div>
 </section>
@@ -712,7 +610,7 @@ footer ul a:hover{color:#fff}
         <div class="faq-a"><p>Avec la programmation seule, tu reçois ton programme et tu le déroules en autonomie. Avec le suivi, on échange entre les séances, on fait le point régulièrement et j'ajuste le programme selon tes progrès, ta fatigue et ton agenda.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Pourquoi 2 mois minimum pour les formules avec suivi ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <button class="faq-q" aria-expanded="false">Pourquoi 3 mois minimum pour le suivi ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><p>Parce qu'un programme se règle en avançant. Il faut quelques semaines pour trouver les bonnes charges et le bon rythme, puis du temps pour en voir les effets.</p></div>
       </div>
       <div class="faq-item reveal">
@@ -721,7 +619,7 @@ footer ul a:hover{color:#fff}
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">Je n'habite pas Digne-les-Bains, est-ce possible ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><p>Oui pour les quatre formules, qui se font à distance. Le coaching à domicile ou au bureau se limite à Digne-les-Bains et ses alentours.</p></div>
+        <div class="faq-a"><p>Oui : le programme, le suivi et l'accompagnement nutritionnel se font à distance. Le coaching à domicile ou au bureau se limite à Digne-les-Bains et ses alentours.</p></div>
       </div>
     </div>
   </div>
@@ -743,7 +641,6 @@ footer ul a:hover{color:#fff}
         <h4>Le site</h4>
         <ul>
           <li><a href="entreprises.html">Entreprises</a></li>
-          <li><a href="#formules">Formules</a></li>
           <li><a href="#deroule">Comment ça se passe</a></li>
           <li><a href="#coach">L'équipe</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -815,13 +712,13 @@ footer ul a:hover{color:#fff}
         </div>
       </div>
       <div class="field">
-        <label for="f-formule">Formule souhaitée</label>
+        <label for="f-formule">Ce qui t'intéresse</label>
         <select id="f-formule" name="formule">
           <option value="">Je ne sais pas encore</option>
-          <option>Programmation seule (100 €)</option>
-          <option>Programmation + suivi (160 € / mois)</option>
-          <option>Accompagnement nutritionnel (100 € / mois)</option>
-          <option>Programmation, suivi et accompagnement nutritionnel (220 € / mois)</option>
+          <option>Programmation seule</option>
+          <option>Programmation + suivi</option>
+          <option>Accompagnement nutritionnel</option>
+          <option>Programmation, suivi et accompagnement nutritionnel</option>
           <option>Coaching en présentiel</option>
         </select>
       </div>
